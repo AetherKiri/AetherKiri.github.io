@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
+import locales from "../app/forms-locales.json" with { type: "json" };
 
 const repository = "https://api.github.com/repos/AetherKiri/Aether";
 const headers = {
@@ -105,14 +107,29 @@ function versionFor(templates) {
   return createHash("sha256").update(JSON.stringify(templates)).digest("hex");
 }
 
-async function fetchManifest() {
+const sources = locales.flatMap(({ code, bug, feature }) => [
+  ["bug-" + code, bug],
+  ["feature-" + code, feature],
+]);
+
+function isCompleteManifest(manifest) {
+  return Array.isArray(manifest?.templates) &&
+    manifest.templates.length === sources.length &&
+    sources.every(([id]) => manifest.templates.some((template) => template?.id === id)) &&
+    manifest.version === versionFor(manifest.templates);
+}
+
+async function fetchManifest(templateDir) {
+  if (templateDir) {
+    const templates = await Promise.all(sources.map(async ([id, filename]) =>
+      normalizeTemplate(id, parse(await readFile(join(templateDir, filename), "utf8"))),
+    ));
+    return { version: versionFor(templates), templates };
+  }
+
   const { sha } = await (await github("/commits/main")).json();
   if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error("Invalid Aether commit SHA");
 
-  const sources = [
-    ["bug", "bug-report.yml"],
-    ["feature", "feature_request.yml"],
-  ];
   const templates = await Promise.all(sources.map(async ([id, filename]) => {
     const path = "/contents/.github/ISSUE_TEMPLATE/" + filename + "?ref=" + sha;
     const response = await github(path, "application/vnd.github.raw+json");
@@ -130,12 +147,14 @@ async function fallbackManifest() {
     });
     if (response.ok) {
       const manifest = await response.json();
-      if (Array.isArray(manifest.templates) && manifest.version === versionFor(manifest.templates)) return manifest;
+      if (isCompleteManifest(manifest)) return manifest;
     }
   } catch {
     console.warn("Published forms snapshot unavailable. Using the bundled snapshot.");
   }
-  return JSON.parse(await readFile(manifestPath, "utf8"));
+  const snapshot = JSON.parse(await readFile(manifestPath, "utf8"));
+  if (!isCompleteManifest(snapshot)) throw new Error("The bundled feedback snapshot is incomplete");
+  return snapshot;
 }
 
 async function sync() {
@@ -148,7 +167,7 @@ async function sync() {
 
   let manifest;
   try {
-    manifest = await fetchManifest();
+    manifest = await fetchManifest(process.env.FORMS_TEMPLATE_DIR);
     console.log("Synchronized " + manifest.templates.length + " Aether Issue Forms.");
   } catch (error) {
     if (!process.argv.includes("--fallback")) throw error;

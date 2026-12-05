@@ -1,6 +1,22 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { normalizeTemplate } from "../scripts/sync-forms.mjs";
+import locales from "../app/forms-locales.json" with { type: "json" };
+import manifest from "../public/forms/templates.json" with { type: "json" };
+
+test("the bundled snapshot contains both localized forms for every supported language", () => {
+  const expectedIds = locales.flatMap(({ code }) => ["bug-" + code, "feature-" + code]);
+  assert.deepEqual(manifest.templates.map(({ id }) => id), expectedIds);
+  for (const [kind, issueType] of [["bug", "Bug"], ["feature", "Feature"]]) {
+    const templates = manifest.templates.filter(({ id }) => id.startsWith(kind + "-"));
+    assert.equal(new Set(templates.map(({ name }) => name)).size, locales.length);
+    const contract = (template) => template.fields.map(({ id, type, required }) => [id, type, required]);
+    for (const template of templates) {
+      assert.equal(template.issueType, issueType);
+      assert.deepEqual(contract(template), contract(templates[0]));
+    }
+  }
+});
 
 test("normalizes each GitHub Issue Forms field and its configuration", () => {
   const template = normalizeTemplate("example", {

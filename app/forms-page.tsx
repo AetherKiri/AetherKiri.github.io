@@ -7,6 +7,8 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import manifest from "../public/forms/templates.json";
 import settings from "./forms-settings.json";
+import locales from "./forms-locales.json";
+import { formsCopy, type FormsError, type FormsLocale } from "./forms-copy";
 import { fieldLimit, formAction, issueTitleLimit, receiptIdPattern, type FormsManifest, type Receipt } from "./forms-model";
 import "./download.css";
 import "./forms.css";
@@ -47,14 +49,6 @@ function loadWidget() {
   return widgetScript;
 }
 
-function templateText(source: string, zh: boolean) {
-  const parts = source.split(" / ");
-  if (parts.length === 2 && /\p{Script=Han}/u.test(parts[0]) && !/\p{Script=Han}/u.test(parts[1].replace(/“[^”]*”/g, ""))) {
-    return zh ? parts[0] : parts[1];
-  }
-  return source;
-}
-
 function HelpText({ text, inline = false }: { text: string; inline?: boolean }) {
   return (
     <Markdown remarkPlugins={[remarkGfm]} skipHtml
@@ -65,24 +59,18 @@ function HelpText({ text, inline = false }: { text: string; inline?: boolean }) 
   );
 }
 
-const errors: Record<string, [string, string]> = {
-  invalid: ["请检查标题和各项内容后重试。", "Check the title and form fields and try again."],
-  choose_options: ["请为每项必填的多选题至少选择一项。", "Select at least one option in each required multi-select field."],
-  attachment_url: ["请为每个附件填写一个能公开访问的 HTTPS 链接。", "Enter one publicly accessible HTTPS link per attachment."],
-  too_large: ["提交内容太长，请精简日志后重试。", "The submission is too long. Shorten the logs and try again."],
-  template_changed: ["反馈模板已更新。请复制当前填写的内容，刷新页面后重试。", "The form has changed. Copy your draft, reload the page and try again."],
-  verification: ["人机验证未通过，请重新验证。", "Verification failed. Complete the challenge again."],
-  rate_limit: ["近期提交次数已达上限，请稍后重试。", "The submission limit was reached. Try again later."],
-  unavailable: ["提交服务暂时不可用，请稍后重试。", "The submission service is temporarily unavailable. Try again later."],
-};
+function supportedLocale(value: string) {
+  const code = value.toLowerCase().split(/[-_]/, 1)[0];
+  return Object.hasOwn(formsCopy, code) ? code as FormsLocale : undefined;
+}
 
 export function AetherForms() {
-  const [language, setLanguage] = useState<"zh" | "en">("zh");
-  const [selected, setSelected] = useState(formsManifest.templates[0].id);
+  const [language, setLanguage] = useState<FormsLocale>("zh");
+  const [selected, setSelected] = useState<"bug" | "feature">("bug");
   const [token, setToken] = useState("");
   const [widgetError, setWidgetError] = useState(false);
   const [widgetRetry, setWidgetRetry] = useState(0);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<FormsError | "">("");
   const [busy, setBusy] = useState(false);
   const [receiptId, setReceiptId] = useState("");
   const [receipt, setReceipt] = useState<Receipt | null>(null);
@@ -91,14 +79,22 @@ export function AetherForms() {
   const widgetHandle = useRef<{ api: Widget; id: string } | null>(null);
   const requestId = useRef("");
   const [drafts, setDrafts] = useState<Record<string, FormData>>({});
-  const zh = language === "zh";
-  const template = formsManifest.templates.find(({ id }) => id === selected)!;
-  const draftValue = (name: string, defaultValue = "") => String(drafts[selected]?.get(name) ?? defaultValue);
+  const locale = locales.find(({ code }) => code === language)!;
+  const t = formsCopy[language];
+  const choices = (["bug", "feature"] as const).map((kind) => ({
+    kind,
+    template: formsManifest.templates.find(({ id }) => id === kind + "-" + language)!,
+  }));
+  const template = choices.find(({ kind }) => kind === selected)!.template;
+  const draft = drafts[template.id];
+  const draftValue = (name: string, defaultValue = "") => String(draft?.get(name) ?? defaultValue);
   const configured = Boolean(settings.apiUrl && settings.siteKey);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      if (new URLSearchParams(location.search).get("lang") === "en") setLanguage("en");
+      const explicitLanguage = new URLSearchParams(location.search).get("lang");
+      const preferred = supportedLocale(explicitLanguage ?? "") ?? navigator.languages.map(supportedLocale).find(Boolean);
+      if (preferred) setLanguage(preferred);
       const id = new URLSearchParams(location.hash.slice(1)).get("receipt") ?? "";
       if (receiptIdPattern.test(id)) setReceiptId(id);
     });
@@ -106,8 +102,9 @@ export function AetherForms() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = zh ? "zh-CN" : "en";
-  }, [zh]);
+    document.documentElement.lang = locale.language;
+    document.title = t.heading + " — Aether";
+  }, [locale.language, t.heading]);
 
   useEffect(() => {
     if (!configured || receiptId) return;
@@ -117,7 +114,7 @@ export function AetherForms() {
       const id = api.render(widgetHost.current, {
         sitekey: settings.siteKey,
         action: formAction,
-        language: zh ? "zh-CN" : "en",
+        language: locale.language,
         callback: (value) => {
           setToken(value);
           setWidgetError(false);
@@ -137,7 +134,7 @@ export function AetherForms() {
       if (widget) widget.api.remove(widget.id);
       widgetHandle.current = null;
     };
-  }, [configured, receiptId, widgetRetry, zh]);
+  }, [configured, receiptId, widgetRetry, locale.language]);
 
   useEffect(() => {
     if (!configured || !receiptId) return;
@@ -221,11 +218,14 @@ export function AetherForms() {
       });
       const result = await response.json();
       if (!response.ok) {
-        setError(Object.hasOwn(errors, result.error) ? result.error : "unavailable");
+        setError(Object.hasOwn(t.errors, result.error) ? result.error : "unavailable");
         return;
       }
       const accepted: Receipt = result;
-      history.replaceState(null, "", location.pathname + location.search + "#receipt=" + accepted.id);
+      const receiptUrl = new URL(location.href);
+      receiptUrl.searchParams.set("lang", language);
+      receiptUrl.hash = "receipt=" + accepted.id;
+      history.replaceState(null, "", receiptUrl);
       setReceipt(accepted);
       setReceiptId(accepted.id);
     } catch {
@@ -251,64 +251,70 @@ export function AetherForms() {
 
   return (
     <div className="dl-page forms-page">
-      <a className="skip-link" href="#feedback-content">{zh ? "跳转到反馈表单" : "Skip to feedback"}</a>
+      <a className="skip-link" href="#feedback-content">{t.skip}</a>
       <div className="dl-sky" aria-hidden="true" />
       <header className="dl-header">
-        <a className="dl-brand" href={sitePath("/")} aria-label={zh ? "Aether 首页" : "Aether home"}>
+        <a className="dl-brand" href={sitePath("/")} aria-label={t.home}>
           <img src={sitePath("/app-icon.png")} alt="" width="36" height="36" />
-          <span>Aether<i> / </i><small>Feedback</small></span>
+          <span>Aether</span>
         </a>
         <div className="dl-header-actions">
-          <a className="dl-home" href={sitePath("/")}><span aria-hidden="true">←</span>{zh ? "返回首页" : "Back home"}</a>
-          <button className="dl-language" type="button" disabled={busy} onClick={() => {
+          <a className="dl-home" href={sitePath("/")}><span aria-hidden="true">←</span>{t.back}</a>
+          <select className="dl-language forms-language" aria-label={t.language} value={language} disabled={busy} onChange={(event) => {
+            const next = event.currentTarget.value as FormsLocale;
+            const url = new URL(location.href);
+            url.searchParams.set("lang", next);
+            history.replaceState(null, "", url);
             clearVerification();
-            setLanguage(zh ? "en" : "zh");
-          }} aria-label={zh ? "Switch to English" : "切换至中文"}>{zh ? "EN" : "中文"}</button>
+            setLanguage(next);
+          }}>
+            {locales.map((choice) => <option key={choice.code} value={choice.code} lang={choice.language}>{choice.label}</option>)}
+          </select>
         </div>
       </header>
 
       <main className="dl-main forms-main" id="feedback-content">
         <div className="dl-intro forms-intro">
           <div>
-            <h1>{zh ? "反馈与建议" : "Feedback"}</h1>
-            <p>{zh ? "报告应用或游戏兼容问题，或分享你希望 Aether 支持的功能。无需 GitHub 账号。" : "Report an app or game compatibility problem, or tell us what you would like Aether to support. No GitHub account required."}</p>
+            <h1>{t.heading}</h1>
+            <p>{t.intro}</p>
           </div>
         </div>
 
         {receiptId ? (
           <section className="forms-card" aria-labelledby="receipt-heading">
-            <h2 id="receipt-heading">{zh ? "反馈回执" : "Submission receipt"}</h2>
+            <h2 id="receipt-heading">{t.receipt}</h2>
             <div aria-live="polite">
-              <p>{statusError ? (zh ? "暂时无法查询此回执。可稍后重新打开本页。" : "This receipt is temporarily unavailable. You can reopen this page later.") :
-                receipt?.status === "published" ? (zh ? "已发布到 Aether 的 GitHub 仓库。" : "Published to the Aether GitHub repository.") :
-                receipt?.status === "failed" ? (zh ? "发布未得到确认。" : "Publication could not be confirmed.") :
-                (zh ? "正在等待发布。可以保存当前页面地址，稍后回来查看。" : "Waiting for publication. Save this page address to check again later.")}</p>
+              <p>{statusError ? t.receiptUnavailable :
+                receipt?.status === "published" ? t.published :
+                receipt?.status === "failed" ? t.failed :
+                t.pending}</p>
               {receipt?.status === "published" && <a href={"https://github.com/AetherKiri/Aether/issues/" + receipt.issueNumber}>GitHub Issue #{receipt.issueNumber}</a>}
             </div>
-            <p className="forms-receipt">{zh ? "回执编号" : "Receipt ID"} <code>{receiptId}</code></p>
-            <button className="forms-button" type="button" onClick={startOver}>{zh ? "填写新的反馈" : "Start new feedback"}</button>
+            <p className="forms-receipt">{t.receiptId} <code>{receiptId}</code></p>
+            <button className="forms-button" type="button" onClick={startOver}>{t.startOver}</button>
           </section>
         ) : (
           <>
             <fieldset className="forms-types" disabled={busy}>
-              <legend>{zh ? "反馈类型" : "Feedback type"}</legend>
-              {formsManifest.templates.map((choice) => (
+              <legend>{t.type}</legend>
+              {choices.map(({ kind, template: choice }) => (
                 <label key={choice.id}>
-                  <input type="radio" name="feedback-type" checked={selected === choice.id} onChange={() => {
-                    setSelected(choice.id);
+                  <input type="radio" name="feedback-type" checked={selected === kind} onChange={() => {
+                    setSelected(kind);
                     setError("");
                   }} />
-                  <span><strong>{templateText(choice.name, zh)}</strong><small>{templateText(choice.description, zh)}</small></span>
+                  <span><strong>{choice.name}</strong><small>{choice.description}</small></span>
                 </label>
               ))}
             </fieldset>
             <form className="forms-card forms-fields" onSubmit={submit} onChange={(event) => {
-              const draft = new FormData(event.currentTarget);
-              setDrafts((previous) => ({ ...previous, [selected]: draft }));
+              const values = new FormData(event.currentTarget);
+              setDrafts((previous) => ({ ...previous, [template.id]: values }));
             }}>
-              <div className="forms-fields" key={selected}>
+              <div className="forms-fields" key={template.id}>
                 <label className="forms-field">
-                  <span>{zh ? "标题" : "Title"} <b aria-hidden="true">*</b></span>
+                  <span>{t.title} <b aria-hidden="true">*</b></span>
                   <span className="forms-title">
                     {template.titlePrefix && <span>{template.titlePrefix.trim()}</span>}
                     <input name="issue-title" required maxLength={issueTitleLimit - template.titlePrefix.length} disabled={busy} defaultValue={draftValue("issue-title", template.titlePrefix ? "" : template.defaultTitle)} />
@@ -319,18 +325,18 @@ export function AetherForms() {
                   if (field.type === "markdown") return <div key={index} className="forms-help"><HelpText text={field.value} /></div>;
                   const inputId = "feedback-field-" + field.id;
                   const name = "feedback-" + field.id;
-                  const description = templateText(field.description, zh);
+                  const description = field.description;
                   if (field.type === "checkboxes") {
-                    const checked = drafts[selected]?.getAll(name) ?? [];
+                    const checked = draft?.getAll(name) ?? [];
                     return (
                       <fieldset key={field.id} className="forms-field forms-checkboxes" aria-describedby={description ? inputId + "-help" : undefined} disabled={busy}>
-                        <legend>{templateText(field.label, zh)} {field.required && <b aria-hidden="true">*</b>}</legend>
+                        <legend>{field.label} {field.required && <b aria-hidden="true">*</b>}</legend>
                         {description && <div id={inputId + "-help"} className="forms-help"><HelpText text={description} /></div>}
                         <div className="forms-checkbox-options">
                           {field.options?.map((option) => (
                             <label key={option}>
                               <input type="checkbox" name={name} value={option} defaultChecked={checked.includes(option)} required={field.requiredOptions?.includes(option)} />
-                              <HelpText text={templateText(option, zh)} inline />
+                              <HelpText text={option} inline />
                             </label>
                           ))}
                         </div>
@@ -346,24 +352,24 @@ export function AetherForms() {
                   };
                   return (
                     <div key={field.id} className="forms-field">
-                      <label htmlFor={inputId}>{templateText(field.label, zh)} {field.required && <b aria-hidden="true">*</b>}</label>
+                      <label htmlFor={inputId}>{field.label} {field.required && <b aria-hidden="true">*</b>}</label>
                       {(description || field.type === "upload") && (
                         <div id={inputId + "-help"} className="forms-help">
                           {description && <HelpText text={description} />}
-                          {field.type === "upload" && <p>{zh ? "每行填写一个公开的 HTTPS 附件链接。" : "Enter one public HTTPS attachment link per line."} {field.accept}</p>}
+                          {field.type === "upload" && <p>{t.attachmentInput} {field.accept}</p>}
                         </div>
                       )}
                       {field.type === "dropdown" ? (
                         <select {...attributes} multiple={field.multiple} defaultValue={field.multiple
-                          ? drafts[selected]?.getAll(name).map(String) ?? (field.defaultValue ? [field.defaultValue] : [])
+                          ? draft?.getAll(name).map(String) ?? (field.defaultValue ? [field.defaultValue] : [])
                           : draftValue(name, field.defaultValue)}>
-                          {!field.multiple && <option value="">{zh ? "请选择" : "Select an option"}</option>}
-                          {field.options?.map((option) => <option key={option} value={option}>{templateText(option, zh)}</option>)}
+                          {!field.multiple && <option value="">{t.select}</option>}
+                          {field.options?.map((option) => <option key={option} value={option}>{option}</option>)}
                         </select>
                       ) : field.type === "textarea" || field.type === "upload" ? (
-                        <textarea {...attributes} className={field.render ? "forms-code-answer" : undefined} placeholder={templateText(field.placeholder, zh)} rows={4} maxLength={fieldLimit} defaultValue={draftValue(name, field.defaultValue)} />
+                        <textarea {...attributes} className={field.render ? "forms-code-answer" : undefined} placeholder={field.placeholder} rows={4} maxLength={fieldLimit} defaultValue={draftValue(name, field.defaultValue)} />
                       ) : (
-                        <input {...attributes} placeholder={templateText(field.placeholder, zh)} maxLength={fieldLimit} defaultValue={draftValue(name, field.defaultValue)} />
+                        <input {...attributes} placeholder={field.placeholder} maxLength={fieldLimit} defaultValue={draftValue(name, field.defaultValue)} />
                       )}
                     </div>
                   );
@@ -371,25 +377,25 @@ export function AetherForms() {
               </div>
 
               <div className="forms-submit">
-                <p className="forms-help">{zh ? "附件请用可公开访问的链接提供。" : "Share attachments using publicly accessible links."}</p>
+                <p className="forms-help">{t.attachments}</p>
                 <label className="forms-consent">
                   <input type="checkbox" name="public-consent" required disabled={busy} />
-                  <span>{zh ? "我同意将这份反馈公开发布到 GitHub，并已移除个人信息、密钥和私人链接。" : "I agree to publish this feedback publicly on GitHub and have removed personal information, secrets, and private links."}</span>
+                  <span>{t.consent}</span>
                 </label>
                 <div ref={widgetHost} />
                 {widgetError && <button type="button" className="forms-retry" onClick={() => {
                   clearVerification();
                   setWidgetRetry((attempt) => attempt + 1);
-                }}>{zh ? "重新加载人机验证" : "Reload verification"}</button>}
-                {!configured && <p className="forms-help">{zh ? "在线提交暂未开放。" : "Online submission is currently unavailable."}</p>}
-                {error && <p className="forms-error" role="alert">{errors[error][zh ? 0 : 1]}</p>}
-                <button className="forms-button" type="submit" disabled={!configured || !token || busy}>{busy ? (zh ? "正在提交…" : "Submitting…") : (zh ? "提交反馈" : "Submit feedback")}</button>
+                }}>{t.reloadVerification}</button>}
+                {!configured && <p className="forms-help">{t.closed}</p>}
+                {error && <p className="forms-error" role="alert">{t.errors[error]}</p>}
+                <button className="forms-button" type="submit" disabled={!configured || !token || busy}>{busy ? t.submitting : t.submit}</button>
               </div>
             </form>
           </>
         )}
         <footer className="forms-footer">
-          <a href="https://github.com/AetherKiri/Aether/issues/new/choose">{zh ? "在 GitHub 上提交反馈" : "Submit feedback on GitHub"} ↗</a>
+          <a href={"https://github.com/AetherKiri/Aether/issues/new?template=" + locale[selected]}>{t.github} ↗</a>
         </footer>
       </main>
     </div>

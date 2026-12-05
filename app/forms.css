@@ -1,4 +1,6 @@
 .forms-main { max-width: 850px; }
+.forms-language { max-width: 100%; color-scheme: dark; }
+.forms-language option { color: #eef5ff; background: #111b30; }
 .forms-intro { margin-bottom: 32px; }
 .forms-intro p, .forms-help, .forms-receipt, .forms-footer { color: #aebbd4; }
 .forms-intro p { margin: 14px 0 0; line-height: 1.6; }
