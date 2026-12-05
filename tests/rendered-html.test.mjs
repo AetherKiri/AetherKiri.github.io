@@ -42,6 +42,7 @@ test("server-renders the Aether organization website", async () => {
   assert.ok(html.includes(`Aether ${release.tag} 稳定版已发布`));
   assert.match(html, /下载 Aether/);
   assert.match(html, /GitHub Issues/);
+  assert.match(html, /href="\/forms\/"/);
   assert.match(html, /GitHub/);
   assert.doesNotMatch(html, /八大|8 runtimes|0\.1\.0-alpha\.3|LATEST UPDATE|codex-preview|Your site is taking shape/);
 });
@@ -54,6 +55,17 @@ test("server-renders the dedicated stable download page", async () => {
   assert.match(html, /选择你的平台/);
   assert.match(html, /github\.com\/AetherKiri\/Aether\/releases\/download\//);
   assert.doesNotMatch(html, /全部版本|搜索版本|最新预览版|version-options/);
+});
+
+test("server-renders the feedback route using the synchronized bug template", async () => {
+  const response = await render("/forms");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /反馈与建议/);
+  assert.match(html, /Bug 反馈/);
+  assert.match(html, /功能建议/);
+  assert.match(html, /<select[^>]*name="platform"/);
+  assert.match(html, /name="public-consent"/);
 });
 
 test("contains static hosting and social preview assets", async () => {

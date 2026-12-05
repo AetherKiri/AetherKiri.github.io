@@ -1,7 +1,7 @@
 "use client";
 /* Shared with the standalone Vite entry used by GitHub Pages. */
-/* eslint-disable @next/next/no-html-link-for-pages */
 
+import { sitePath } from "./site-path";
 import { useEffect, useState } from "react";
 import { patches } from "./patches";
 import "./download.css";
@@ -27,12 +27,12 @@ export function AetherPatch() {
       <div className="dl-sky" aria-hidden="true" />
 
       <header className="dl-header">
-        <a className="dl-brand" href="/" aria-label={zh ? "Aether 首页" : "Aether home"}>
-          <img src="/app-icon.png" alt="" width="36" height="36" />
+        <a className="dl-brand" href={sitePath("/")} aria-label={zh ? "Aether 首页" : "Aether home"}>
+          <img src={sitePath("/app-icon.png")} alt="" width="36" height="36" />
           <span>Aether<i> / </i><small>Patch</small></span>
         </a>
         <div className="dl-header-actions">
-          <a className="dl-home" href="/"><span aria-hidden="true">←</span>{zh ? "返回首页" : "Back home"}</a>
+          <a className="dl-home" href={sitePath("/")}><span aria-hidden="true">←</span>{zh ? "返回首页" : "Back home"}</a>
           <button className="dl-language" onClick={() => setLanguage(zh ? "en" : "zh")} aria-label={zh ? "Switch to English" : "切换至中文"}>
             {zh ? "EN" : "中文"}<span aria-hidden="true">⌄</span>
           </button>
@@ -78,7 +78,7 @@ export function AetherPatch() {
                         {patch.chineseTitle && <small lang="zh-CN">（{patch.chineseTitle}）</small>}
                       </th>
                       <td>
-                        <a className="patch-download" href={patch.script} download={filename} aria-label={`${zh ? "下载" : "Download"} ${patch.title} ${filename}`}>
+                        <a className="patch-download" href={sitePath(patch.script)} download={filename} aria-label={`${zh ? "下载" : "Download"} ${patch.title} ${filename}`}>
                           <span><strong>{zh ? "下载补丁" : "Download"}</strong><code>{filename}</code></span>
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4" />
@@ -93,14 +93,14 @@ export function AetherPatch() {
           </div>
           <div className="patch-list-footer">
             <span>{zh ? "每款游戏对应独立补丁，请按游戏名下载。" : "Each game has its own patch. Choose the matching title."}</span>
-            <a href={zh ? "/qq/" : "/qq/?lang=en"}>{zh ? "需要帮助？" : "Need help?"}<span aria-hidden="true">↗</span></a>
+            <a href={sitePath(zh ? "/qq/" : "/qq/?lang=en")}>{zh ? "需要帮助？" : "Need help?"}<span aria-hidden="true">↗</span></a>
           </div>
         </section>
 
         <footer className="dl-footer">
           <span>© {new Date().getFullYear()} Aether</span>
           <span>Stories, across every screen.</span>
-          <a href={zh ? "/download/" : "/download/?lang=en"}>{zh ? "下载 Aether" : "Download Aether"} <span aria-hidden="true">↗</span></a>
+          <a href={sitePath(zh ? "/download/" : "/download/?lang=en")}>{zh ? "下载 Aether" : "Download Aether"} <span aria-hidden="true">↗</span></a>
         </footer>
       </main>
     </div>

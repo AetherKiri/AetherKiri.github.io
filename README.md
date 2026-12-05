@@ -86,6 +86,8 @@ This repository is intended to be named `AetherKiri.github.io` so the
 organization website is published at
 [https://aetherkiri.github.io/](https://aetherkiri.github.io/).
 
+Open pull requests from branches in this repository get a GitHub Pages preview at `/previews/pr-<number>/`. The deployment builds the site root from `main` and includes previews for open pull requests alongside it. Closing a pull request removes its preview on the next deployment. Feedback previews show the synchronized form with submission disabled.
+
 ## Content sources
 
 Product claims, platform requirements, architecture, and compatibility numbers
@@ -99,3 +101,11 @@ The website icon and favicon use the rounded PNG exports from
 [Aether-Branding](https://github.com/AetherKiri/Aether-Branding/tree/main/Aether-Icon/png/app-rounded).
 The rest of the site design and visual system are purpose-built for the
 organization website.
+
+## Feedback form
+
+The bilingual `/forms/` page reads the Bug and Feature Request templates from Aether's default branch during the Pages build, including the existing hourly deployment. Run `npm run sync:forms` to refresh the bundled snapshot locally. If a new field uses an unsupported option, the build reports the field and the previous deployment remains live. The form supports text, pasted logs, and public links for attachments.
+
+The feedback API lives in `feedback-worker/`. Install its dependencies with `npm ci` from that directory. Create a D1 database named `aether-website-feedback` and apply the SQL in `feedback-worker/migrations/` with `cf d1 migrations apply <database-id> --dir migrations`. Configure a Turnstile widget for `aetherkiri.github.io` and set the Worker secrets `TURNSTILE_SECRET`, `FORMS_RUNNER_SECRET`, and `GITHUB_DISPATCH_TOKEN`. The dispatch credential needs **Actions: write** on `AetherKiri/Aether`. Deploy from `feedback-worker/` with `cf deploy`.
+
+The Aether repository needs `website-feedback.yml` and its publish script on `main`. In that repository, set the Actions variable `FORMS_API_URL` to the deployed Worker origin and set the Actions secret `FORMS_RUNNER_SECRET` to the same value as the Worker secret. Set the website repository's Actions variables `FORMS_API_URL` and `FORMS_TURNSTILE_SITE_KEY` to enable submission on its next deployment. The Issue is public once published. The Worker removes the submission body from its queue after publication or exhausted retries and keeps the receipt for 30 days.

@@ -1,7 +1,7 @@
 "use client";
 /* Shared with the standalone Vite entry used by GitHub Pages. */
-/* eslint-disable @next/next/no-html-link-for-pages */
 
+import { sitePath } from "./site-path";
 import { useEffect, useState } from "react";
 import release from "./download-release.json";
 import { APP_STORE_URL } from "./download-links";
@@ -77,9 +77,9 @@ export function AetherDownload() {
     <a className="skip-link" href="#download-content">{zh ? "跳至下载" : "Skip to downloads"}</a>
     <div className="dl-sky" aria-hidden="true" />
     <header className="dl-header">
-      <a className="dl-brand" href="/" aria-label="Aether home"><img src="/app-icon.png" alt="" width="36" height="36" /><span>Aether<i> / </i><small>{zh ? "下载" : "Downloads"}</small></span></a>
+      <a className="dl-brand" href={sitePath("/")} aria-label="Aether home"><img src={sitePath("/app-icon.png")} alt="" width="36" height="36" /><span>Aether<i> / </i><small>{zh ? "下载" : "Downloads"}</small></span></a>
       <div className="dl-header-actions">
-        <a className="dl-home" href="/"><span aria-hidden="true">←</span> {zh ? "返回首页" : "Back home"}</a>
+        <a className="dl-home" href={sitePath("/")}><span aria-hidden="true">←</span> {zh ? "返回首页" : "Back home"}</a>
         <button className="dl-language" onClick={() => setLanguage(zh ? "en" : "zh")} aria-label={zh ? "Switch to English" : "切换至中文"}>{zh ? "EN" : "中文"}<span aria-hidden="true">⌄</span></button>
       </div>
     </header>
@@ -91,7 +91,7 @@ export function AetherDownload() {
         <aside className="dl-release" aria-label={zh ? "最新稳定版本" : "Latest stable release"}>
           <div className="dl-release-top"><span className="dl-step">01 / RELEASE</span><span className="dl-stable"><i />{zh ? "最新稳定版" : "LATEST STABLE"}</span></div>
           <div className="dl-version-block"><span className="dl-product">Aether</span><h2><span>v</span>{release.tag}</h2><p>{zh ? "让喜欢的故事，再次抵达你。" : "Let your favorite stories find you again."}</p></div>
-          <div className="dl-art" aria-hidden="true"><div className="dl-orbit dl-orbit-one" /><div className="dl-orbit dl-orbit-two" /><div className="dl-orbit dl-orbit-three" /><div className="dl-art-glow" /><img src="/hero-orrery-v2.webp" alt="" width="340" height="340" decoding="async" /><span className="dl-art-star">✦</span><span className="dl-art-coordinate">AETHER · {release.tag}</span></div>
+          <div className="dl-art" aria-hidden="true"><div className="dl-orbit dl-orbit-one" /><div className="dl-orbit dl-orbit-two" /><div className="dl-orbit dl-orbit-three" /><div className="dl-art-glow" /><img src={sitePath("/hero-orrery-v2.webp")} alt="" width="340" height="340" decoding="async" /><span className="dl-art-star">✦</span><span className="dl-art-coordinate">AETHER · {release.tag}</span></div>
           <div className="dl-release-bottom"><div><span>{zh ? "发布日期" : "RELEASED"}</span><time dateTime={release.publishedAt}>{release.publishedAt.slice(0, 10).replaceAll("-", ".")}</time></div><a href={release.url} target="_blank" rel="noreferrer">{zh ? "更新说明" : "Release notes"}<Arrow diagonal /></a></div>
         </aside>
 
@@ -120,7 +120,7 @@ export function AetherDownload() {
             })}
           </div>
           <div className="dl-install-note"><span aria-hidden="true">ⓘ</span><p>{installNote}</p></div>
-          <div className="dl-package-footer"><span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"><path d="m8 1 6 2v5c0 4-6 7-6 7S2 12 2 8V3z" /><path d="m5 8 2 2 4-4" /></svg>{appStoreDevice ? (zh ? "官方 App Store 下载" : "Official App Store download") : (zh ? "官方 GitHub Releases 下载" : "Official GitHub Releases")}</span><a href="/qq/">{zh ? "需要帮助？" : "Need help?"}<span aria-hidden="true">↗</span></a></div>
+          <div className="dl-package-footer"><span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"><path d="m8 1 6 2v5c0 4-6 7-6 7S2 12 2 8V3z" /><path d="m5 8 2 2 4-4" /></svg>{appStoreDevice ? (zh ? "官方 App Store 下载" : "Official App Store download") : (zh ? "官方 GitHub Releases 下载" : "Official GitHub Releases")}</span><a href={sitePath("/qq/")}>{zh ? "需要帮助？" : "Need help?"}<span aria-hidden="true">↗</span></a></div>
           <p className="dl-status" role="status">{copied === "failed" ? (zh ? "复制失败，请手动选择校验值复制。" : "Copy failed. Select and copy the checksum manually.") : ""}</p>
         </section>
       </div>
