@@ -89,6 +89,8 @@ const copy = {
       repository: "GitHub 仓库",
       issuesBefore: "如果你想分享想法、提出问题、参与项目方向讨论，或反馈缺陷与游戏兼容性问题，欢迎来到",
       issues: "GitHub Issues",
+      feedback: "官网反馈表单",
+      feedbackBefore: "报告 Bug、游戏兼容问题或提交功能建议，可以使用",
     },
     panel: {
       eyebrow: "WHAT'S NEW",
@@ -167,6 +169,8 @@ const copy = {
       repository: "GitHub repository",
       issuesBefore: "To share ideas, ask questions, shape the project, or report bugs and game compatibility findings, visit",
       issues: "GitHub Issues",
+      feedback: "website feedback form",
+      feedbackBefore: "To report bugs or game compatibility issues, or suggest a feature, use the",
     },
     panel: {
       eyebrow: "WHAT’S NEW",
@@ -636,6 +640,12 @@ export function AetherSite() {
                   <svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" /><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z" /></svg>
                 </span>
                 <p>{t.contact.issuesBefore} <strong>{t.contact.issues}</strong>{period}</p>
+                <span className="contact-go" aria-hidden="true">↗</span>
+              </a>
+              <a className="contact-card contact-feedback" href={language === "en" ? "/forms/?lang=en" : "/forms/"} data-reveal {...tilt(5)}>
+                <span className="card-glow" aria-hidden="true" />
+                <span className="card-border" aria-hidden="true" />
+                <p>{t.contact.feedbackBefore} <strong>{t.contact.feedback}</strong>{period}</p>
                 <span className="contact-go" aria-hidden="true">↗</span>
               </a>
             </div>

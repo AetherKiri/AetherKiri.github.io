@@ -17,6 +17,7 @@ export default defineConfig({
         qq: page("./github-pages/qq/index.html"),
         download: page("./github-pages/download/index.html"),
         patch: page("./github-pages/patch/index.html"),
+        forms: page("./github-pages/forms/index.html"),
       },
     },
   },

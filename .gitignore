@@ -40,5 +40,8 @@ next-env.d.ts
 /dist/
 /dist-pages/
 /.wrangler/
+/feedback-worker/node_modules/
+/feedback-worker/.cloudflare/
+/feedback-worker/.wrangler/
 /outputs/
 /work/

@@ -35,6 +35,12 @@ jobs:
         run: npm run sync:download
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Sync Aether issue templates
+        run: npm run sync:forms
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FORMS_API_URL: ${{ vars.FORMS_API_URL }}
+          FORMS_TURNSTILE_SITE_KEY: ${{ vars.FORMS_TURNSTILE_SITE_KEY }}
       - name: Check download metadata
         run: node --test tests/download.test.mjs
       - name: Lint and typecheck
