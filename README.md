@@ -86,6 +86,8 @@ This repository is intended to be named `AetherKiri.github.io` so the
 organization website is published at
 [https://aetherkiri.github.io/](https://aetherkiri.github.io/).
 
+Open pull requests from branches in this repository get a GitHub Pages preview at `/previews/pr-<number>/`. The deployment builds the site root from `main` and includes previews for open pull requests alongside it. Closing a pull request removes its preview on the next deployment. Feedback previews show the synchronized form with submission disabled.
+
 ## Content sources
 
 Product claims, platform requirements, architecture, and compatibility numbers

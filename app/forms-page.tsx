@@ -1,7 +1,7 @@
 "use client";
 /* Shared with the Vite entry for GitHub Pages. */
-/* eslint-disable @next/next/no-html-link-for-pages */
 
+import { sitePath } from "./site-path";
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import manifest from "../public/forms/templates.json";
 import settings from "./forms-settings.json";
@@ -235,12 +235,12 @@ export function AetherForms() {
       <a className="skip-link" href="#feedback-content">{zh ? "跳转到反馈表单" : "Skip to feedback"}</a>
       <div className="dl-sky" aria-hidden="true" />
       <header className="dl-header">
-        <a className="dl-brand" href="/" aria-label={zh ? "Aether 首页" : "Aether home"}>
-          <img src="/app-icon.png" alt="" width="36" height="36" />
+        <a className="dl-brand" href={sitePath("/")} aria-label={zh ? "Aether 首页" : "Aether home"}>
+          <img src={sitePath("/app-icon.png")} alt="" width="36" height="36" />
           <span>Aether<i> / </i><small>Feedback</small></span>
         </a>
         <div className="dl-header-actions">
-          <a className="dl-home" href="/"><span aria-hidden="true">←</span>{zh ? "返回首页" : "Back home"}</a>
+          <a className="dl-home" href={sitePath("/")}><span aria-hidden="true">←</span>{zh ? "返回首页" : "Back home"}</a>
           <button className="dl-language" type="button" disabled={busy} onClick={() => {
             clearVerification();
             setLanguage(zh ? "en" : "zh");

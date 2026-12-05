@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from "./site-path";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { DISCORD_URL, GROUP_NUMBER, QQ_PAGE, SHARE_URL, TELEGRAM_URL } from "./community";
@@ -376,7 +377,7 @@ export function AetherSite() {
 
       <div className="boot" aria-hidden="true">
         <div className="boot-mark">
-          <img src="/app-icon.png" alt="" width="64" height="64" />
+          <img src={sitePath("/app-icon.png")} alt="" width="64" height="64" />
           <i />
         </div>
         <span>AETHER</span>
@@ -391,7 +392,7 @@ export function AetherSite() {
       <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
         <div className="header-shell">
           <a className="brand" href="#top" onClick={closeMenu} aria-label="Aether home">
-            <span className="brand-mark"><img src="/app-icon.png" alt="" width="34" height="34" /></span>
+            <span className="brand-mark"><img src={sitePath("/app-icon.png")} alt="" width="34" height="34" /></span>
             <span className="brand-name">Aether</span>
           </a>
 
@@ -403,7 +404,7 @@ export function AetherSite() {
             <span className="nav-indicator" data-visible={activeIndex >= 0} aria-hidden="true" />
             {t.nav.map(([href, label], index) => (
               <a
-                href={href}
+                href={sitePath(href)}
                 key={href}
                 onClick={closeMenu}
                 className={activeIndex === index ? "is-active" : undefined}
@@ -435,7 +436,7 @@ export function AetherSite() {
         {/* ---------------------------------------------------------- HERO */}
         <section className="hero" id="top" ref={heroRef} onPointerMove={moveHero} onPointerLeave={resetHero}>
           <div className="hero-scene" aria-hidden="true">
-            <div className="hero-bg"><img src="/hero-background-v2.webp" alt="" /></div>
+            <div className="hero-bg"><img src={sitePath("/hero-background-v2.webp")} alt="" /></div>
             <div className="hero-moonlight" />
             <svg className="hero-orbits" viewBox="0 0 800 800">
               <defs>
@@ -449,10 +450,10 @@ export function AetherSite() {
               <g className="orbit orbit-b"><circle cx="400" cy="400" r="290" strokeDasharray="2 10" /><circle className="orbit-body warm" cx="690" cy="400" r="3" /></g>
               <g className="orbit orbit-c"><circle cx="400" cy="400" r="210" /><circle className="orbit-body" cx="400" cy="610" r="2.5" /></g>
             </svg>
-            <div className="hero-character"><img src="/hero-character-v2.webp" alt="" /></div>
+            <div className="hero-character"><img src={sitePath("/hero-character-v2.webp")} alt="" /></div>
             <div className="hero-orrery">
               <div className="hero-orrery-float">
-                <img src="/hero-orrery-v2.webp" alt="" />
+                <img src={sitePath("/hero-orrery-v2.webp")} alt="" />
                 <i className="orrery-core" />
               </div>
             </div>
@@ -479,7 +480,7 @@ export function AetherSite() {
                 <span className="button-label">{t.hero.contact}</span>
                 <span className="button-icon" aria-hidden="true">↗</span>
               </a>
-              <a className="button button-glass" href={language === "zh" ? "/download/" : "/download/?lang=en"} {...magnetic}>
+              <a className="button button-glass" href={sitePath(language === "zh" ? "/download/" : "/download/?lang=en")} {...magnetic}>
                 <span className="button-label">{t.hero.preview}</span>
                 <span className="button-icon" aria-hidden="true">↓</span>
               </a>
@@ -642,7 +643,7 @@ export function AetherSite() {
                 <p>{t.contact.issuesBefore} <strong>{t.contact.issues}</strong>{period}</p>
                 <span className="contact-go" aria-hidden="true">↗</span>
               </a>
-              <a className="contact-card contact-feedback" href={language === "en" ? "/forms/?lang=en" : "/forms/"} data-reveal {...tilt(5)}>
+              <a className="contact-card contact-feedback" href={sitePath(language === "en" ? "/forms/?lang=en" : "/forms/")} data-reveal {...tilt(5)}>
                 <span className="card-glow" aria-hidden="true" />
                 <span className="card-border" aria-hidden="true" />
                 <p>{t.contact.feedbackBefore} <strong>{t.contact.feedback}</strong>{period}</p>
@@ -675,7 +676,7 @@ export function AetherSite() {
               </div>
               ) : (
               <div className="qq-actions">
-                <a className="button button-primary" href={QQ_PAGE} {...magnetic}>
+                <a className="button button-primary" href={sitePath(QQ_PAGE)} {...magnetic}>
                   <span className="button-label">{t.qq.joinBtn}</span><span className="button-icon" aria-hidden="true">↗</span>
                 </a>
                 <a className="button button-glass" href={SHARE_URL} target="_blank" rel="noreferrer" {...magnetic}>
@@ -697,13 +698,13 @@ export function AetherSite() {
         <div className="footer-word" aria-hidden="true">Aether</div>
         <div className="footer-inner" data-reveal>
           <div className="footer-brand">
-            <img src="/app-icon.png" alt="" width="44" height="44" />
+            <img src={sitePath("/app-icon.png")} alt="" width="44" height="44" />
             <div><strong>Aether</strong><span>{t.footer.line}</span></div>
           </div>
           <div className="footer-links">
             <a href={github} target="_blank" rel="noreferrer">{t.footer.source}</a>
-            <a href="/download/">{t.footer.releases}</a>
-            <a href={language === "zh" ? "/patch/" : "/patch/?lang=en"}>Patch</a>
+            <a href={sitePath("/download/")}>{t.footer.releases}</a>
+            <a href={sitePath(language === "zh" ? "/patch/" : "/patch/?lang=en")}>Patch</a>
             <a href={`${github}/blob/main/LICENSE`} target="_blank" rel="noreferrer">{t.footer.license}</a>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 /* Also bundled by the plain-Vite GitHub Pages build, where next/link is unavailable. */
-/* eslint-disable @next/next/no-html-link-for-pages */
 
+import { sitePath } from "./site-path";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { DISCORD_URL, GROUP_NUMBER, SHARE_URL, TELEGRAM_URL } from "./community";
@@ -104,7 +104,7 @@ function InviteCard({ name, t, children }: { name: string; t: CommunityCopy; chi
 
       <div className="qq-identity">
         <div className="qq-avatar" aria-hidden="true">
-          <img src="/app-icon.png" alt="" width="72" height="72" />
+          <img src={sitePath("/app-icon.png")} alt="" width="72" height="72" />
           <i /><i />
         </div>
         <div className="qq-name">
@@ -238,7 +238,7 @@ export function AetherQQ() {
       <Cursor />
 
       <div className="qq-backdrop" aria-hidden="true">
-        <img src="/hero-background-v2.webp" alt="" />
+        <img src={sitePath("/hero-background-v2.webp")} alt="" />
         <svg className="qq-orbits" viewBox="0 0 800 800">
           <circle cx="400" cy="400" r="390" />
           <circle cx="400" cy="400" r="300" strokeDasharray="2 12" />
@@ -251,8 +251,8 @@ export function AetherQQ() {
 
       <header className={scrolled ? "site-header is-quick is-scrolled" : "site-header is-quick"}>
         <div className="header-shell qq-header-shell">
-          <a className="brand" href="/" aria-label="Aether home">
-            <span className="brand-mark"><img src="/app-icon.png" alt="" width="34" height="34" /></span>
+          <a className="brand" href={sitePath("/")} aria-label="Aether home">
+            <span className="brand-mark"><img src={sitePath("/app-icon.png")} alt="" width="34" height="34" /></span>
             <span className="brand-name">Aether</span>
           </a>
           <div className="header-actions">
@@ -261,7 +261,7 @@ export function AetherQQ() {
               <button className={language === "zh" ? "active" : ""} onClick={() => setLanguage("zh")} aria-pressed={language === "zh"}>中</button>
               <button className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")} aria-pressed={language === "en"}>EN</button>
             </div>
-            <a className="header-contact qq-back" href="/" onPointerMove={spotlight}>
+            <a className="header-contact qq-back" href={sitePath("/")} onPointerMove={spotlight}>
               <span aria-hidden="true">←</span>
               <span>{t.back}</span>
             </a>

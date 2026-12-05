@@ -3,6 +3,9 @@ name: Deploy organization website
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, closed]
   workflow_dispatch:
   schedule:
     - cron: "17 * * * *"
@@ -11,19 +14,43 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && format('skip-fork-pr-{0}', github.event.pull_request.number) || 'pages' }}
   cancel-in-progress: true
 
 jobs:
+  list-previews:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      entries: ${{ steps.previews.outputs.result }}
+    steps:
+      - name: Find open pull requests from this repository
+        id: previews
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              ...context.repo,
+              state: 'open',
+              base: 'main',
+            });
+            return pulls
+              .filter(pr => pr.head.repo?.full_name === `${context.repo.owner}/${context.repo.repo}`)
+              .map(pr => ({ number: pr.number, sha: pr.head.sha }));
+
   build:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout production source
         uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -36,6 +63,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Sync Aether issue templates
+        if: hashFiles('scripts/sync-forms.mjs') != ''
         run: npm run sync:forms
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -47,17 +75,84 @@ jobs:
         run: npm run lint && npx tsc --noEmit
       - name: Build static site
         run: npm run build:pages
-      - name: Upload Pages artifact
+      - name: Upload production site
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-site
+          path: dist-pages
+          if-no-files-found: error
+          retention-days: 1
+
+  build-preview:
+    needs: list-previews
+    if: needs.list-previews.outputs.entries != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pr: ${{ fromJSON(needs.list-previews.outputs.entries) }}
+    steps:
+      - name: Checkout pull request head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.pr.sha }}
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Sync latest stable download
+        run: npm run sync:download
+      - name: Sync Aether issue templates
+        if: hashFiles('scripts/sync-forms.mjs') != ''
+        run: npm run sync:forms
+      - name: Lint and typecheck
+        run: npm run lint && npx tsc --noEmit
+      - name: Build preview
+        run: npm run build:pages -- --base="/previews/pr-${PR_NUMBER}/"
+        env:
+          PR_NUMBER: ${{ matrix.pr.number }}
+      - name: Upload the preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-${{ matrix.pr.number }}
+          path: dist-pages
+          if-no-files-found: error
+          retention-days: 1
+
+  package:
+    needs: [build, list-previews, build-preview]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.list-previews.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download production site
+        uses: actions/download-artifact@v4
+        with:
+          name: production-site
+          path: site
+      - name: Download successful previews
+        if: needs.build-preview.result != 'skipped'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pr-*
+          path: site/previews
+      - name: Upload combined Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-pages
+          path: site
 
   deploy:
+    needs: package
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ github.event_name == 'pull_request' && github.event.action != 'closed' && format('{0}previews/pr-{1}/', steps.deployment.outputs.page_url, github.event.pull_request.number) || steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
