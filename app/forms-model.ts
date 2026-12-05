@@ -1,12 +1,16 @@
 type InputField = {
   id: string;
-  type: "input" | "textarea" | "dropdown" | "checkboxes";
+  type: "input" | "textarea" | "dropdown" | "checkboxes" | "upload";
   label: string;
   description: string;
   placeholder: string;
   required: boolean;
   options?: string[];
   requiredOptions?: string[];
+  multiple?: boolean;
+  defaultValue?: string;
+  render?: string;
+  accept?: string;
 };
 export type FormField = InputField | { type: "markdown"; value: string };
 
@@ -15,6 +19,7 @@ export interface IssueTemplate {
   name: string;
   description: string;
   titlePrefix: string;
+  defaultTitle?: string;
   issueType: string | null;
   labels: string[];
   assignees: string[];

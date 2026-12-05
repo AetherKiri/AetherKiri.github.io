@@ -64,7 +64,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Sync Aether issue templates
         if: hashFiles('scripts/sync-forms.mjs') != ''
-        run: npm run sync:forms
+        run: npm run sync:forms -- --fallback
         env:
           GITHUB_TOKEN: ${{ github.token }}
           FORMS_API_URL: ${{ vars.FORMS_API_URL }}
@@ -110,7 +110,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Sync Aether issue templates
         if: hashFiles('scripts/sync-forms.mjs') != ''
-        run: npm run sync:forms
+        run: npm run sync:forms -- --fallback
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Lint and typecheck

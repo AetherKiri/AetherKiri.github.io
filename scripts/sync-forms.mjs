@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
@@ -28,16 +28,20 @@ export function normalizeTemplate(id, template) {
   }
 
   const fieldIds = new Set();
-  const fields = template.body.map(({ id: fieldId, type, attributes, validations }) => {
+  const explicitIds = new Set(template.body.map((field) => field?.id).filter(Boolean));
+  const fields = template.body.map(({ id: explicitId, type, attributes, validations }, index) => {
     if (type === "markdown" && nonempty(attributes?.value)) {
       return { type, value: attributes.value };
     }
+    let fieldId = explicitId ?? "field-" + (index + 1);
+    if (explicitId === undefined) {
+      while (explicitIds.has(fieldId) || fieldIds.has(fieldId)) fieldId += "-";
+    }
     if (
-      !["input", "textarea", "dropdown", "checkboxes"].includes(type) ||
-      !/^[a-zA-Z0-9_-]+$/.test(fieldId ?? "") || fieldIds.has(fieldId) ||
+      !["input", "textarea", "dropdown", "checkboxes", "upload"].includes(type) ||
+      typeof fieldId !== "string" || !/^[a-zA-Z0-9_-]+$/.test(fieldId) || fieldIds.has(fieldId) ||
       !nonempty(attributes?.label) ||
-      attributes.multiple || attributes.default !== undefined ||
-      attributes.value !== undefined || Object.keys(validations ?? {}).some((key) => key !== "required")
+      Object.keys(validations ?? {}).some((key) => key !== "required" && !(type === "upload" && key === "accept"))
     ) {
       throw new Error("Unsupported field in " + id + ": " + (fieldId ?? type));
     }
@@ -50,12 +54,21 @@ export function normalizeTemplate(id, template) {
         throw new Error("Invalid options in " + id + ": " + fieldId);
       }
       choices = { options };
+      if (type === "dropdown") {
+        if (attributes.default !== undefined && (!Number.isInteger(attributes.default) || !options[attributes.default])) {
+          throw new Error("Invalid default option in " + id + ": " + fieldId);
+        }
+        choices.multiple = attributes.multiple === true;
+        choices.defaultValue = options[attributes.default] ?? "";
+      }
       if (type === "checkboxes") {
         choices.requiredOptions = attributes.options
           .filter((option) => option.required === true)
           .map((option) => option.label);
       }
     }
+    const defaultValue = ["input", "textarea"].includes(type) && typeof attributes.value === "string"
+      ? attributes.value : undefined;
     fieldIds.add(fieldId);
     return {
       id: fieldId,
@@ -68,6 +81,9 @@ export function normalizeTemplate(id, template) {
         .replace("Add reference links, screenshots, or sketches.", "Add reference links or share public links to screenshots or sketches."),
       placeholder: attributes.placeholder ?? "",
       required: validations?.required === true,
+      ...(defaultValue !== undefined ? { defaultValue } : {}),
+      ...(type === "textarea" && nonempty(attributes.render) ? { render: attributes.render } : {}),
+      ...(type === "upload" && nonempty(validations?.accept) ? { accept: validations.accept } : {}),
       ...choices,
     };
   });
@@ -76,7 +92,8 @@ export function normalizeTemplate(id, template) {
     id,
     name: template.name,
     description: template.description ?? "",
-    titlePrefix: template.title ?? "",
+    titlePrefix: typeof template.title === "string" && /\s$/.test(template.title) ? template.title : "",
+    defaultTitle: typeof template.title === "string" ? template.title.trimEnd() : "",
     issueType: template.type ?? null,
     labels: Array.isArray(template.labels) ? template.labels : [],
     assignees: Array.isArray(template.assignees) ? template.assignees : [],
@@ -84,7 +101,11 @@ export function normalizeTemplate(id, template) {
   };
 }
 
-async function sync() {
+function versionFor(templates) {
+  return createHash("sha256").update(JSON.stringify(templates)).digest("hex");
+}
+
+async function fetchManifest() {
   const { sha } = await (await github("/commits/main")).json();
   if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error("Invalid Aether commit SHA");
 
@@ -97,7 +118,27 @@ async function sync() {
     const response = await github(path, "application/vnd.github.raw+json");
     return normalizeTemplate(id, parse(await response.text()));
   }));
-  const version = createHash("sha256").update(JSON.stringify(templates)).digest("hex");
+  return { version: versionFor(templates), templates };
+}
+
+const manifestPath = new URL("../public/forms/templates.json", import.meta.url);
+
+async function fallbackManifest() {
+  try {
+    const response = await fetch("https://aetherkiri.github.io/forms/templates.json", {
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (response.ok) {
+      const manifest = await response.json();
+      if (Array.isArray(manifest.templates) && manifest.version === versionFor(manifest.templates)) return manifest;
+    }
+  } catch {
+    console.warn("Published forms snapshot unavailable. Using the bundled snapshot.");
+  }
+  return JSON.parse(await readFile(manifestPath, "utf8"));
+}
+
+async function sync() {
   const apiUrl = process.env.FORMS_API_URL?.trim() ?? "";
   const siteKey = process.env.FORMS_TURNSTILE_SITE_KEY?.trim() ?? "";
   if (Boolean(apiUrl) !== Boolean(siteKey) ||
@@ -105,12 +146,21 @@ async function sync() {
     throw new Error("Set FORMS_API_URL to an HTTPS origin and FORMS_TURNSTILE_SITE_KEY to the public widget key");
   }
 
+  let manifest;
+  try {
+    manifest = await fetchManifest();
+    console.log("Synchronized " + manifest.templates.length + " Aether Issue Forms.");
+  } catch (error) {
+    if (!process.argv.includes("--fallback")) throw error;
+    console.warn("Template synchronization failed. Keeping the last available snapshot.", error.message);
+    manifest = await fallbackManifest();
+  }
+
   const output = (data) => JSON.stringify(data, null, 2) + "\n";
   await Promise.all([
-    writeFile(new URL("../public/forms/templates.json", import.meta.url), output({ version, templates })),
+    writeFile(manifestPath, output(manifest)),
     writeFile(new URL("../app/forms-settings.json", import.meta.url), output({ apiUrl, siteKey })),
   ]);
-  console.log("Synchronized " + templates.length + " Aether Issue Forms.");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

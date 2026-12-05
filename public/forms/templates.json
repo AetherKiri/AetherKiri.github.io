@@ -1,11 +1,12 @@
 {
-  "version": "1512eebd96b1553b19e186de7009673884b8f0b4822c47eafbbdc6f9d169084a",
+  "version": "a3a708470867c4dcd57d1488f50046918209123a763900f2098ead45069453c7",
   "templates": [
     {
       "id": "bug",
       "name": "Bug 反馈 / Bug report",
       "description": "报告应用 Bug 或游戏兼容问题 / Report an app bug or game compatibility issue.",
       "titlePrefix": "[Bug] ",
+      "defaultTitle": "[Bug]",
       "issueType": "Bug",
       "labels": [],
       "assignees": [],
@@ -88,6 +89,7 @@
       "name": "功能建议 / Feature request",
       "description": "分享你希望解决的问题或使用场景 / Share a need or use case.",
       "titlePrefix": "[Feature Request] ",
+      "defaultTitle": "[Feature Request]",
       "issueType": "Feature",
       "labels": [],
       "assignees": [],

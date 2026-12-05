@@ -2,7 +2,9 @@
 /* Shared with the Vite entry for GitHub Pages. */
 
 import { sitePath } from "./site-path";
-import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import manifest from "../public/forms/templates.json";
 import settings from "./forms-settings.json";
 import { fieldLimit, formAction, issueTitleLimit, receiptIdPattern, type FormsManifest, type Receipt } from "./forms-model";
@@ -53,18 +55,20 @@ function templateText(source: string, zh: boolean) {
   return source;
 }
 
-function HelpText({ text }: { text: string }) {
-  return text.split(/(\[[^\]\n]+\]\(https:\/\/[^)\s]+\))/g).map((part, index) => {
-    const match = /^\[([^\]\n]+)\]\((https:\/\/[^)\s]+)\)$/.exec(part);
-    return match
-      ? <a key={index} href={match[2]} target="_blank" rel="noreferrer">{match[1]}</a>
-      : <Fragment key={index}>{part}</Fragment>;
-  });
+function HelpText({ text, inline = false }: { text: string; inline?: boolean }) {
+  return (
+    <Markdown remarkPlugins={[remarkGfm]} skipHtml
+      allowedElements={inline ? ["p", "strong", "em", "a", "code", "del"] : undefined}
+      unwrapDisallowed={inline} components={inline ? { p: "span" } : undefined}>
+      {text}
+    </Markdown>
+  );
 }
 
 const errors: Record<string, [string, string]> = {
   invalid: ["请检查标题和各项内容后重试。", "Check the title and form fields and try again."],
-  choose_options: ["请为每项必填的多选题至少选择一项。", "Select at least one option in each required checkbox group."],
+  choose_options: ["请为每项必填的多选题至少选择一项。", "Select at least one option in each required multi-select field."],
+  attachment_url: ["请为每个附件填写一个能公开访问的 HTTPS 链接。", "Enter one publicly accessible HTTPS link per attachment."],
   too_large: ["提交内容太长，请精简日志后重试。", "The submission is too long. Shorten the logs and try again."],
   template_changed: ["反馈模板已更新。请复制当前填写的内容，刷新页面后重试。", "The form has changed. Copy your draft, reload the page and try again."],
   verification: ["人机验证未通过，请重新验证。", "Verification failed. Complete the challenge again."],
@@ -89,7 +93,7 @@ export function AetherForms() {
   const [drafts, setDrafts] = useState<Record<string, FormData>>({});
   const zh = language === "zh";
   const template = formsManifest.templates.find(({ id }) => id === selected)!;
-  const draftValue = (name: string) => String(drafts[selected]?.get(name) ?? "");
+  const draftValue = (name: string, defaultValue = "") => String(drafts[selected]?.get(name) ?? defaultValue);
   const configured = Boolean(settings.apiUrl && settings.siteKey);
 
   useEffect(() => {
@@ -183,16 +187,17 @@ export function AetherForms() {
     const fields: Record<string, FormDataEntryValue | FormDataEntryValue[] | null> = Object.create(null);
     for (const field of template.fields) {
       if (field.type === "markdown") continue;
-      if (field.type === "checkboxes") {
-        const choices = data.getAll(field.id);
+      const name = "feedback-" + field.id;
+      if (field.type === "checkboxes" || field.multiple) {
+        const choices = data.getAll(name);
         if (field.required && choices.length === 0) {
           setError("choose_options");
-          form.querySelector<HTMLInputElement>('[name="' + field.id + '"]')?.focus();
+          form.querySelector<HTMLElement>('[name="' + name + '"]')?.focus();
           return;
         }
         fields[field.id] = choices;
       } else {
-        fields[field.id] = data.get(field.id);
+        fields[field.id] = data.get(name);
       }
     }
     requestId.current ||= crypto.randomUUID();
@@ -306,25 +311,26 @@ export function AetherForms() {
                   <span>{zh ? "标题" : "Title"} <b aria-hidden="true">*</b></span>
                   <span className="forms-title">
                     {template.titlePrefix && <span>{template.titlePrefix.trim()}</span>}
-                    <input name="issue-title" required maxLength={issueTitleLimit - template.titlePrefix.length} disabled={busy} defaultValue={draftValue("issue-title")} />
+                    <input name="issue-title" required maxLength={issueTitleLimit - template.titlePrefix.length} disabled={busy} defaultValue={draftValue("issue-title", template.titlePrefix ? "" : template.defaultTitle)} />
                   </span>
                 </label>
 
                 {template.fields.map((field, index) => {
-                  if (field.type === "markdown") return <p key={index} className="forms-help"><HelpText text={field.value} /></p>;
+                  if (field.type === "markdown") return <div key={index} className="forms-help"><HelpText text={field.value} /></div>;
                   const inputId = "feedback-field-" + field.id;
+                  const name = "feedback-" + field.id;
                   const description = templateText(field.description, zh);
                   if (field.type === "checkboxes") {
-                    const checked = drafts[selected]?.getAll(field.id) ?? [];
+                    const checked = drafts[selected]?.getAll(name) ?? [];
                     return (
                       <fieldset key={field.id} className="forms-field forms-checkboxes" aria-describedby={description ? inputId + "-help" : undefined} disabled={busy}>
                         <legend>{templateText(field.label, zh)} {field.required && <b aria-hidden="true">*</b>}</legend>
-                        {description && <p id={inputId + "-help"} className="forms-help"><HelpText text={description} /></p>}
+                        {description && <div id={inputId + "-help"} className="forms-help"><HelpText text={description} /></div>}
                         <div className="forms-checkbox-options">
                           {field.options?.map((option) => (
                             <label key={option}>
-                              <input type="checkbox" name={field.id} value={option} defaultChecked={checked.includes(option)} required={field.requiredOptions?.includes(option)} />
-                              {templateText(option, zh)}
+                              <input type="checkbox" name={name} value={option} defaultChecked={checked.includes(option)} required={field.requiredOptions?.includes(option)} />
+                              <HelpText text={templateText(option, zh)} inline />
                             </label>
                           ))}
                         </div>
@@ -333,24 +339,31 @@ export function AetherForms() {
                   }
                   const attributes = {
                     id: inputId,
-                    name: field.id,
+                    name,
                     required: field.required,
                     disabled: busy,
-                    "aria-describedby": description ? inputId + "-help" : undefined,
+                    "aria-describedby": description || field.type === "upload" ? inputId + "-help" : undefined,
                   };
                   return (
                     <div key={field.id} className="forms-field">
                       <label htmlFor={inputId}>{templateText(field.label, zh)} {field.required && <b aria-hidden="true">*</b>}</label>
-                      {description && <p id={inputId + "-help"} className="forms-help"><HelpText text={description} /></p>}
+                      {(description || field.type === "upload") && (
+                        <div id={inputId + "-help"} className="forms-help">
+                          {description && <HelpText text={description} />}
+                          {field.type === "upload" && <p>{zh ? "每行填写一个公开的 HTTPS 附件链接。" : "Enter one public HTTPS attachment link per line."} {field.accept}</p>}
+                        </div>
+                      )}
                       {field.type === "dropdown" ? (
-                        <select {...attributes} defaultValue={draftValue(field.id)}>
-                          <option value="">{zh ? "请选择" : "Select an option"}</option>
+                        <select {...attributes} multiple={field.multiple} defaultValue={field.multiple
+                          ? drafts[selected]?.getAll(name).map(String) ?? (field.defaultValue ? [field.defaultValue] : [])
+                          : draftValue(name, field.defaultValue)}>
+                          {!field.multiple && <option value="">{zh ? "请选择" : "Select an option"}</option>}
                           {field.options?.map((option) => <option key={option} value={option}>{templateText(option, zh)}</option>)}
                         </select>
-                      ) : field.type === "textarea" ? (
-                        <textarea {...attributes} placeholder={templateText(field.placeholder, zh)} rows={4} maxLength={fieldLimit} defaultValue={draftValue(field.id)} />
+                      ) : field.type === "textarea" || field.type === "upload" ? (
+                        <textarea {...attributes} className={field.render ? "forms-code-answer" : undefined} placeholder={templateText(field.placeholder, zh)} rows={4} maxLength={fieldLimit} defaultValue={draftValue(name, field.defaultValue)} />
                       ) : (
-                        <input {...attributes} placeholder={templateText(field.placeholder, zh)} maxLength={fieldLimit} defaultValue={draftValue(field.id)} />
+                        <input {...attributes} placeholder={templateText(field.placeholder, zh)} maxLength={fieldLimit} defaultValue={draftValue(name, field.defaultValue)} />
                       )}
                     </div>
                   );

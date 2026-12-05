@@ -23,6 +23,13 @@
 .forms-checkbox-options label { display: inline-flex; align-items: center; gap: 7px; }
 .forms-checkbox-options input { width: auto; accent-color: #8ec2ff; }
 .forms-help { margin: 0; font-size: .875rem; white-space: pre-line; }
+.forms-help p { margin: 0; }
+.forms-help p + p { margin-top: .5rem; }
+.forms-help ul, .forms-help ol { margin: .5rem 0; padding-inline-start: 1.5rem; }
+.forms-help ul { list-style: disc; }
+.forms-help ol { list-style: decimal; }
+.forms-help pre, .forms-code-answer { font-family: var(--mono, monospace); }
+.forms-help pre { white-space: pre-wrap; }
 .forms-title { position: relative; display: flex; align-items: center; gap: 10px; }
 .forms-title > span { flex: 0 0 auto; color: #b5d6ff; font-size: .875rem; }
 .forms-submit { justify-items: start; gap: 14px; padding-top: 19px; border-top: 1px solid #a4bce53d; }

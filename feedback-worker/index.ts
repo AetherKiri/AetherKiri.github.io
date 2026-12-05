@@ -110,10 +110,10 @@ async function issuePayload(env: Env, data: Record<string, unknown>, id: string)
     if (!Object.hasOwn(fields, field.id)) throw new HttpError(400, "invalid");
     const answer = fields[field.id];
     let value: string;
-    if (field.type === "checkboxes") {
+    if (field.type === "checkboxes" || field.multiple) {
       if (!Array.isArray(answer) || new Set(answer).size !== answer.length ||
           !answer.every((option) => typeof option === "string" && field.options?.includes(option)) ||
-          !field.requiredOptions?.every((option) => answer.includes(option))) {
+          !(field.requiredOptions ?? []).every((option) => answer.includes(option))) {
         throw new HttpError(400, "invalid");
       }
       value = answer.join(", ");
@@ -122,8 +122,25 @@ async function issuePayload(env: Env, data: Record<string, unknown>, id: string)
       value = answer.trim();
     }
     if ((field.required && !value) || value.length > fieldLimit ||
-        (field.type === "dropdown" && value && !field.options?.includes(value))) {
+        (field.type === "dropdown" && !field.multiple && value && !field.options?.includes(value))) {
       throw new HttpError(400, "invalid");
+    }
+
+    if (field.type === "upload" && value) {
+      for (const attachment of value.split(/\r\n?|\n/)) {
+        if (!attachment.trim()) continue;
+        const url = URL.parse(attachment.trim());
+        if (url?.protocol !== "https:" || url.username || url.password || /\s/.test(attachment.trim())) {
+          throw new HttpError(400, "attachment_url");
+        }
+      }
+    }
+    if (field.render && value) {
+      const longestFence = Math.max(2, ...Array.from(value.matchAll(/~+/g), (match) => match[0].length));
+      const fence = "~".repeat(longestFence + 1);
+      const language = /^[a-zA-Z0-9_+#.-]{1,30}$/.test(field.render) ? field.render : "";
+      sections.push("### " + field.label + "\n\n" + fence + language + "\n" + value + "\n" + fence);
+      continue;
     }
 
     // Quote visitor text so it cannot alter the issue's headings or submission marker.

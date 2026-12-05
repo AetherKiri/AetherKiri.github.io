@@ -64,7 +64,7 @@ test("server-renders the feedback route using the synchronized bug template", as
   assert.match(html, /反馈与建议/);
   assert.match(html, /Bug 反馈/);
   assert.match(html, /功能建议/);
-  assert.match(html, /<input[^>]*type="checkbox"[^>]*name="platform"/);
+  assert.match(html, /<input[^>]*type="checkbox"[^>]*name="feedback-platform"/);
   assert.match(html, /name="public-consent"/);
 });
 
