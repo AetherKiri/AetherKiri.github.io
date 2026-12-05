@@ -106,9 +106,13 @@ jobs:
         run: npm ci
       - name: Sync latest stable download
         run: npm run sync:download
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Sync Aether issue templates
         if: hashFiles('scripts/sync-forms.mjs') != ''
         run: npm run sync:forms
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Lint and typecheck
         run: npm run lint && npx tsc --noEmit
       - name: Build preview
@@ -146,6 +150,7 @@ jobs:
 
   deploy:
     needs: package
+    if: ${{ !cancelled() && needs.package.result == 'success' }}
     permissions:
       pages: write
       id-token: write
