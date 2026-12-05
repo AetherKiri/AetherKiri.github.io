@@ -1,11 +1,12 @@
 type InputField = {
   id: string;
-  type: "input" | "textarea" | "dropdown";
+  type: "input" | "textarea" | "dropdown" | "checkboxes";
   label: string;
   description: string;
   placeholder: string;
   required: boolean;
   options?: string[];
+  requiredOptions?: string[];
 };
 export type FormField = InputField | { type: "markdown"; value: string };
 

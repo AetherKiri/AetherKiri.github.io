@@ -17,6 +17,11 @@
 .forms-field b, .forms-error { color: #ffb9b2; }
 .forms-field input, .forms-field select, .forms-field textarea { box-sizing: border-box; width: 100%; min-width: 0; padding: 10px 12px; color: #eef5ff; background: #080f1e; border: 1px solid #9cbcf458; border-radius: 8px; font: inherit; color-scheme: dark; }
 .forms-field textarea { resize: vertical; }
+.forms-checkboxes { margin: 0; padding: 0; border: 0; }
+.forms-checkboxes legend { padding: 0; margin-bottom: 6px; }
+.forms-checkbox-options { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.forms-checkbox-options label { display: inline-flex; align-items: center; gap: 7px; }
+.forms-checkbox-options input { width: auto; accent-color: #8ec2ff; }
 .forms-help { margin: 0; font-size: .875rem; white-space: pre-line; }
 .forms-title { position: relative; display: flex; align-items: center; gap: 10px; }
 .forms-title > span { flex: 0 0 auto; color: #b5d6ff; font-size: .875rem; }

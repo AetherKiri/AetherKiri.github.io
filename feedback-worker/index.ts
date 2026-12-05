@@ -107,8 +107,20 @@ async function issuePayload(env: Env, data: Record<string, unknown>, id: string)
   const sections = ["<!-- aether-website-feedback: " + id + " -->", "Submitted through the [Aether feedback form](https://aetherkiri.github.io/forms/)."];
   for (const field of selected.fields) {
     if (field.type === "markdown") continue;
-    if (!Object.hasOwn(fields, field.id) || typeof fields[field.id] !== "string") throw new HttpError(400, "invalid");
-    const value = (fields[field.id] as string).trim();
+    if (!Object.hasOwn(fields, field.id)) throw new HttpError(400, "invalid");
+    const answer = fields[field.id];
+    let value: string;
+    if (field.type === "checkboxes") {
+      if (!Array.isArray(answer) || new Set(answer).size !== answer.length ||
+          !answer.every((option) => typeof option === "string" && field.options?.includes(option)) ||
+          !field.requiredOptions?.every((option) => answer.includes(option))) {
+        throw new HttpError(400, "invalid");
+      }
+      value = answer.join(", ");
+    } else {
+      if (typeof answer !== "string") throw new HttpError(400, "invalid");
+      value = answer.trim();
+    }
     if ((field.required && !value) || value.length > fieldLimit ||
         (field.type === "dropdown" && value && !field.options?.includes(value))) {
       throw new HttpError(400, "invalid");

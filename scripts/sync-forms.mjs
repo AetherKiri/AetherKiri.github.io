@@ -33,16 +33,28 @@ export function normalizeTemplate(id, template) {
       return { type, value: attributes.value };
     }
     if (
-      !["input", "textarea", "dropdown"].includes(type) ||
+      !["input", "textarea", "dropdown", "checkboxes"].includes(type) ||
       !/^[a-zA-Z0-9_-]+$/.test(fieldId ?? "") || fieldIds.has(fieldId) ||
       !nonempty(attributes?.label) ||
-      (type === "dropdown" && (!Array.isArray(attributes.options) ||
-        attributes.options.length === 0 || !attributes.options.every(nonempty) ||
-        new Set(attributes.options).size !== attributes.options.length)) ||
       attributes.multiple || attributes.default !== undefined ||
       attributes.value !== undefined || Object.keys(validations ?? {}).some((key) => key !== "required")
     ) {
       throw new Error("Unsupported field in " + id + ": " + (fieldId ?? type));
+    }
+    let choices = {};
+    if (type === "dropdown" || type === "checkboxes") {
+      const options = Array.isArray(attributes.options)
+        ? attributes.options.map((option) => type === "checkboxes" ? option?.label : option)
+        : [];
+      if (!options.length || !options.every(nonempty) || new Set(options).size !== options.length) {
+        throw new Error("Invalid options in " + id + ": " + fieldId);
+      }
+      choices = { options };
+      if (type === "checkboxes") {
+        choices.requiredOptions = attributes.options
+          .filter((option) => option.required === true)
+          .map((option) => option.label);
+      }
     }
     fieldIds.add(fieldId);
     return {
@@ -56,7 +68,7 @@ export function normalizeTemplate(id, template) {
         .replace("Add reference links, screenshots, or sketches.", "Add reference links or share public links to screenshots or sketches."),
       placeholder: attributes.placeholder ?? "",
       required: validations?.required === true,
-      ...(type === "dropdown" ? { options: attributes.options } : {}),
+      ...choices,
     };
   });
 

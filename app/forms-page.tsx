@@ -64,6 +64,7 @@ function HelpText({ text }: { text: string }) {
 
 const errors: Record<string, [string, string]> = {
   invalid: ["请检查标题和各项内容后重试。", "Check the title and form fields and try again."],
+  choose_options: ["请为每项必填的多选题至少选择一项。", "Select at least one option in each required checkbox group."],
   too_large: ["提交内容太长，请精简日志后重试。", "The submission is too long. Shorten the logs and try again."],
   template_changed: ["反馈模板已更新。请复制当前填写的内容，刷新页面后重试。", "The form has changed. Copy your draft, reload the page and try again."],
   verification: ["人机验证未通过，请重新验证。", "Verification failed. Complete the challenge again."],
@@ -177,10 +178,23 @@ export function AetherForms() {
     event.preventDefault();
     if (!token || busy) return;
 
-    const data = new FormData(event.currentTarget);
-    const fields = Object.fromEntries(template.fields.flatMap((field) =>
-      field.type === "markdown" ? [] : [[field.id, data.get(field.id)]],
-    ));
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const fields: Record<string, FormDataEntryValue | FormDataEntryValue[] | null> = Object.create(null);
+    for (const field of template.fields) {
+      if (field.type === "markdown") continue;
+      if (field.type === "checkboxes") {
+        const choices = data.getAll(field.id);
+        if (field.required && choices.length === 0) {
+          setError("choose_options");
+          form.querySelector<HTMLInputElement>('[name="' + field.id + '"]')?.focus();
+          return;
+        }
+        fields[field.id] = choices;
+      } else {
+        fields[field.id] = data.get(field.id);
+      }
+    }
     requestId.current ||= crypto.randomUUID();
     setBusy(true);
     setError("");
@@ -300,6 +314,23 @@ export function AetherForms() {
                   if (field.type === "markdown") return <p key={index} className="forms-help"><HelpText text={field.value} /></p>;
                   const inputId = "feedback-field-" + field.id;
                   const description = templateText(field.description, zh);
+                  if (field.type === "checkboxes") {
+                    const checked = drafts[selected]?.getAll(field.id) ?? [];
+                    return (
+                      <fieldset key={field.id} className="forms-field forms-checkboxes" aria-describedby={description ? inputId + "-help" : undefined} disabled={busy}>
+                        <legend>{templateText(field.label, zh)} {field.required && <b aria-hidden="true">*</b>}</legend>
+                        {description && <p id={inputId + "-help"} className="forms-help"><HelpText text={description} /></p>}
+                        <div className="forms-checkbox-options">
+                          {field.options?.map((option) => (
+                            <label key={option}>
+                              <input type="checkbox" name={field.id} value={option} defaultChecked={checked.includes(option)} required={field.requiredOptions?.includes(option)} />
+                              {templateText(option, zh)}
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    );
+                  }
                   const attributes = {
                     id: inputId,
                     name: field.id,

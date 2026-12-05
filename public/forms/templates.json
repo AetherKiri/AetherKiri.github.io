@@ -1,5 +1,5 @@
 {
-  "version": "91da993bae084d69ed9ff8935edd5461879755fbbcdd0cb4951c3b72f326c595",
+  "version": "1512eebd96b1553b19e186de7009673884b8f0b4822c47eafbbdc6f9d169084a",
   "templates": [
     {
       "id": "bug",
@@ -28,26 +28,24 @@
         },
         {
           "id": "platform",
-          "type": "dropdown",
+          "type": "checkboxes",
           "label": "运行平台 / Platform",
-          "description": "",
+          "description": "请选择出现问题的平台，可多选。 / Select all platforms where the issue occurs.",
           "placeholder": "",
           "required": true,
           "options": [
             "Android",
             "iOS/iPadOS",
             "macOS",
-            "Linux",
-            "Windows",
-            "Web",
-            "其他 / Other"
-          ]
+            "Linux"
+          ],
+          "requiredOptions": []
         },
         {
           "id": "environment",
           "type": "textarea",
           "label": "系统与设备 / System and device",
-          "description": "请填写系统版本和设备型号；Web 用户请补充浏览器及版本。 / Include your OS version and device model; for Web, also include the browser and its version.",
+          "description": "请填写系统版本和设备型号。 / Include your OS version and device model.",
           "placeholder": "",
           "required": true
         },
@@ -79,7 +77,7 @@
           "id": "evidence",
           "type": "textarea",
           "label": "日志与附件 / Logs and attachments",
-          "description": "可粘贴日志，或提供诊断包、截图、录像的公开链接。推荐在应用内开启诊断后，通过 DBG → 操作导出 ZIP。详见[中文诊断指南](https://github.com/AetherKiri/Aether/blob/main/doc/diagnostics.zh-CN.md)。\nPaste logs or share a public link to a diagnostic archive, screenshots, or a recording. To export a ZIP, enable diagnostics in the app, then open DBG → Actions. See the [English diagnostics guide](https://github.com/AetherKiri/Aether/blob/main/doc/diagnostics.md).\n",
+          "description": "",
           "placeholder": "",
           "required": false
         }
