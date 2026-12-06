@@ -1,9 +1,9 @@
 {
-  "version": "309527c0fb01e3a0586fa0b66d70fad32cfa1d7bf49cd0961247b2d74cb90ad0",
+  "version": "e5ea88df766ededecf1ecd346fc8a55962e092b409686e3aaf6a4767f7baad82",
   "templates": [
     {
       "id": "bug-zh",
-      "name": "Bug 反馈",
+      "name": "[CN] Bug 反馈",
       "description": "报告应用 Bug 或游戏兼容问题。",
       "titlePrefix": "[Bug] ",
       "defaultTitle": "[Bug]",
@@ -86,7 +86,7 @@
     },
     {
       "id": "feature-zh",
-      "name": "功能建议",
+      "name": "[CN] 功能建议",
       "description": "分享你希望解决的问题或使用场景。",
       "titlePrefix": "[功能建议] ",
       "defaultTitle": "[功能建议]",
@@ -130,7 +130,7 @@
     },
     {
       "id": "bug-en",
-      "name": "Bug report",
+      "name": "[EN] Bug report",
       "description": "Report an app bug or a game compatibility issue.",
       "titlePrefix": "[Bug] ",
       "defaultTitle": "[Bug]",
@@ -213,7 +213,7 @@
     },
     {
       "id": "feature-en",
-      "name": "Feature request",
+      "name": "[EN] Feature request",
       "description": "Share a problem you would like solved or a use case.",
       "titlePrefix": "[Feature Request] ",
       "defaultTitle": "[Feature Request]",
@@ -257,7 +257,7 @@
     },
     {
       "id": "bug-ja",
-      "name": "不具合報告",
+      "name": "[JA] 不具合報告",
       "description": "アプリの不具合やゲームの互換性に関する問題を報告します。",
       "titlePrefix": "[不具合] ",
       "defaultTitle": "[不具合]",
@@ -340,7 +340,7 @@
     },
     {
       "id": "feature-ja",
-      "name": "機能の提案",
+      "name": "[JA] 機能の提案",
       "description": "解決してほしい課題や利用場面を共有します。",
       "titlePrefix": "[機能提案] ",
       "defaultTitle": "[機能提案]",
@@ -384,7 +384,7 @@
     },
     {
       "id": "bug-ko",
-      "name": "버그 신고",
+      "name": "[KO] 버그 신고",
       "description": "앱 버그나 게임 호환성 문제를 신고합니다.",
       "titlePrefix": "[버그] ",
       "defaultTitle": "[버그]",
@@ -467,7 +467,7 @@
     },
     {
       "id": "feature-ko",
-      "name": "기능 제안",
+      "name": "[KO] 기능 제안",
       "description": "해결하고 싶은 문제나 사용 사례를 공유합니다.",
       "titlePrefix": "[기능 제안] ",
       "defaultTitle": "[기능 제안]",
@@ -511,7 +511,7 @@
     },
     {
       "id": "bug-es",
-      "name": "Informe de error",
+      "name": "[ES] Informe de error",
       "description": "Informa de un error de la aplicación o de un problema de compatibilidad con un juego.",
       "titlePrefix": "[Error] ",
       "defaultTitle": "[Error]",
@@ -594,7 +594,7 @@
     },
     {
       "id": "feature-es",
-      "name": "Solicitud de función",
+      "name": "[ES] Solicitud de función",
       "description": "Comparte un problema que te gustaría resolver o un caso de uso.",
       "titlePrefix": "[Solicitud de función] ",
       "defaultTitle": "[Solicitud de función]",
