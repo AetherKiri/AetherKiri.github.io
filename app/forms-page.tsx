@@ -93,8 +93,10 @@ export function AetherForms() {
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const explicitLanguage = new URLSearchParams(location.search).get("lang");
-      const preferred = supportedLocale(explicitLanguage ?? "") ?? navigator.languages.map(supportedLocale).find(Boolean);
-      if (preferred) setLanguage(preferred);
+      const preferred = explicitLanguage
+        ? supportedLocale(explicitLanguage)
+        : navigator.languages.map(supportedLocale).find(Boolean);
+      setLanguage(preferred ?? "en");
       const id = new URLSearchParams(location.hash.slice(1)).get("receipt") ?? "";
       if (receiptIdPattern.test(id)) setReceiptId(id);
     });
