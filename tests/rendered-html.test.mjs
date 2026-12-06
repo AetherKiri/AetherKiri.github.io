@@ -64,6 +64,10 @@ test("server-renders the feedback route using the synchronized bug template", as
   assert.match(html, /反馈与建议/);
   assert.match(html, /Bug 反馈/);
   assert.match(html, /功能建议/);
+  for (const language of ["简体中文", "English", "日本語", "한국어", "Español"]) {
+    assert.ok(html.includes(language), `Missing language option ${language}`);
+  }
+  assert.match(html, /template=bug-report-zh\.yml/);
   assert.match(html, /<input[^>]*type="checkbox"[^>]*name="feedback-platform"/);
   assert.match(html, /name="public-consent"/);
 });
