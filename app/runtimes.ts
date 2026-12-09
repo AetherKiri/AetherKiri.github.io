@@ -1,5 +1,5 @@
 // Support scope: https://github.com/AetherKiri/Aether/blob/main/README.md
-// Includes the README's player integrations and WA2 / Minori availability notes.
+// Native build options: https://github.com/AetherKiri/Aether/blob/main/cmake/AetherKiriRuntimes.cmake
 export const runtimes = [
   { name: "KiriKiri / KiriKiri2", tag: "TJS2 / KAG", status: "available", description: { zh: "C++17 引擎核心，承载脚本、图层、音频与插件。", en: "A C++17 core for scripts, layers, audio and plugins." } },
   { name: "ONScripterYuri", tag: "ONS", status: "available", description: { zh: "ONS / NScripter 游戏，支持键鼠、触摸与游戏目录存档。", en: "ONS / NScripter games with pointer, touch and keyboard input and game-local saves." } },
@@ -19,6 +19,16 @@ export const runtimes = [
   { name: "Escu:de / ACPX", tag: "Escude", status: "new", description: { zh: "Escu:de 游戏支持，可使用游戏目录中的 Lua 资源接口。", en: "Escu:de games with game-local Lua resource hooks." } },
   { name: "SystemC", tag: "ACT / SPT", status: "new", description: { zh: "CandySoft / Interheart 游戏，保留原版界面与 E-mote 演出。", en: "CandySoft / Interheart games with their original UI and E-mote rendering." } },
   { name: "EntisGLS / Cotopha", tag: "CSX / NOA", status: "new", description: { zh: "公开的桌面端运行时，支持传统 CSX 脚本与 NOA 资源。", en: "A public desktop runtime for traditional CSX scripts and NOA resources." } },
+  { name: "NeXAS", tag: "NeXAS", status: "available", description: { zh: "原生发行版支持 NeXAS 游戏数据，目录收录了十款中文版的 macOS 实测记录。", en: "Native releases support NeXAS game data, with macOS checks for ten Chinese editions." } },
+  { name: "N2System", tag: "NitroSharp", status: "experimental", description: { zh: "支持 NPA 游戏资源。桌面与移动端的验证范围因作品而异。", en: "Reads NPA game data. Desktop and mobile test coverage varies by title." } },
+  { name: "Majiro", tag: "ReMajiro", status: "available", description: { zh: "支持 Majiro 脚本，已有日文和中文游戏的 macOS 验证记录。", en: "Plays Majiro scripts, with macOS checks for Japanese and Chinese game data." } },
+  { name: "ExHIBIT", tag: "ExHIBIT", status: "available", description: { zh: "多款作品已验证标题、剧情、存读档与鉴赏。", en: "Title screens, story scenes, saves and galleries have been tested in multiple games." } },
+  { name: "KaGuYa", tag: "KaGuYa", status: "available", description: { zh: "macOS 实测覆盖四款作品的剧情、存档与鉴赏。", en: "macOS checks cover story scenes, saves and galleries across four titles." } },
+  { name: "SystemNNN", tag: "Emberfall", status: "available", description: { zh: "桌面和 Android 播放器可读写游戏目录下的 PC 存档。", en: "Desktop and Android players read and write PC saves in the game directory." } },
+  { name: "CMVS", tag: "CVNS / CMVS", status: "available", description: { zh: "支持 Purple software 的 CMVS 游戏和游戏目录存档。", en: "Supports Purple software’s CMVS games and game-local saves." } },
+  { name: "MAGES / impacto", tag: "impacto", status: "new", description: { zh: "通过 impacto 接入 MAGES 运行时，支持范围取决于作品。", en: "Integrates the MAGES runtime through impacto. Coverage varies by title." } },
+  { name: "QLIE", tag: "QLIE", status: "new", description: { zh: "在含 QLIE 运行时的原生构建上可用。", en: "Available in native builds that include the QLIE runtime." } },
+  { name: "RFVP", tag: "RFVP", status: "experimental", description: { zh: "实验性原生运行时，需使用启用 RFVP 的构建。", en: "An experimental native runtime for builds with RFVP enabled." } },
   { name: "Flash", tag: "Ruffle", status: "available", description: { zh: "独立 Flash 分类，播放本地 SWF，支持声音、触摸与嵌套目录。", en: "A dedicated library for local SWFs, with sound, touch controls and nested folders." } },
   { name: "TyranoScript", tag: "WebView", status: "experimental", description: { zh: "macOS、iOS 与 Android 网页项目播放，提供独立存档和虚拟按键。", en: "Browser-project playback on macOS, iOS and Android, with isolated saves and virtual keys." } },
 ] as const;

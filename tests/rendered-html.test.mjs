@@ -35,7 +35,8 @@ test("server-renders the Aether organization website", async () => {
   for (const runtime of ["Ren’Py 8", "Siglus", "AliceSoft System 4", "YU-RIS", "BGI / Ethornell", "ADV Player HD", "Escu:de / ACPX", "SystemC", "EntisGLS / Cotopha", "TyranoScript", "Flash"]) {
     assert.ok(html.includes(runtime), `Missing runtime ${runtime}`);
   }
-  assert.match(html, /20 种运行时与播放器/);
+  assert.match(html, /30 种运行时与播放器/);
+  assert.match(html, /href="\/games\/"/);
   assert.match(html, /咖啡权益/);
   assert.match(html, /实验性/);
   const release = JSON.parse(await readFile(new URL("../app/download-release.json", import.meta.url)));
@@ -45,6 +46,27 @@ test("server-renders the Aether organization website", async () => {
   assert.match(html, /href="\/forms\/"/);
   assert.match(html, /GitHub/);
   assert.doesNotMatch(html, /八大|8 runtimes|0\.1\.0-alpha\.3|LATEST UPDATE|codex-preview|Your site is taking shape/);
+});
+
+test("renders every verified edition and its resource availability at /games", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../app/games-catalog.json", import.meta.url)));
+  const response = await render("/games");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const entries = Object.values(catalog).flat();
+  assert.match(html, /支持的引擎与游戏/);
+  assert.match(html, new RegExp(`收录 ${entries.length} 款`));
+  assert.equal((html.match(/class="catalog-resource"/g) ?? []).length, entries.filter(game => game.resource).length);
+  for (const game of entries) {
+    assert.ok(Object.values(game.checks).flat().length, game.title);
+    if (!game.resource) {
+      assert.ok(html.includes("暂无对应版本资源页"));
+      continue;
+    }
+    assert.match(game.resource, /^https:\/\//);
+    assert.doesNotMatch(game.resource, /\.(zip|rar|7z|exe|apk|torrent)(?:[?#]|$)/i);
+    assert.ok(html.includes(`href="${game.resource}"`), game.title);
+  }
 });
 
 test("server-renders the dedicated stable download page", async () => {

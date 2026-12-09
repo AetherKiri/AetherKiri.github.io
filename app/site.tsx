@@ -9,12 +9,12 @@ import release from "./download-release.json";
 import releaseHighlights from "./release-highlights.json";
 import { getReleaseHistory } from "./release-history.mjs";
 import { runtimes, runtimeStatus } from "./runtimes";
+import { games } from "./games-model";
 
 type Language = "zh" | "en";
 
 const github = "https://github.com/AetherKiri/Aether";
 const issues = `${github}/issues`;
-const verifiedGames = `${github}/blob/main/doc/verified_games.md`;
 
 const releaseVersions = getReleaseHistory(release, releaseHighlights);
 const runtimeNames = runtimes.map((runtime) => runtime.name);
@@ -32,7 +32,13 @@ const RENDERS = [
   { n: "Godot Native", b: "默认", p: ["RenderingDevice 直驱", "批处理合批", "VSync 自适应"] },
   { n: "GPU Bridge", b: "高性能", p: ["外置 GPU 目标", "零拷贝纹理", "离屏合成"] },
 ];
-const GAMES = ["Fate/stay night", "WHITE ALBUM2", "GINKA", "穗织", "星空列车与白的旅行", "Muv-Luv", "近月少女的礼仪", "樱之诗", "千恋万花", "夏空彼方", "金色ラブリッチェ", "ましろ色シンフォニー", "Clover Day's", "Magical Charming!", "もっと！孕ませ！"];
+const featuredTitles = new Set([
+  "GINKA", "千恋＊万花", "ましろ色シンフォニー", "Clover Day's", "Magical Charming!",
+  "RIDDLE JOKER", "NEKOPARA Vol. 1", "この青空に約束を―", "喫茶ステラと死神の蝶",
+  "PARQUET", "フユキス", "向日葵の教会と長い夏休み", "ホチキス", "装甲悪鬼村正", "ライムライト・レモネードジャム",
+]);
+const featuredGames = games.filter(game => featuredTitles.has(game.title));
+
 
 const copy = {
   zh: {
@@ -41,7 +47,7 @@ const copy = {
     nav: [
       ["#about", "关于"],
       ["#runtime", "多 Runtime"],
-      ["#games", "游戏支持"],
+      ["/games/", "游戏支持"],
       ["/patch/", "Patch"],
       ["#contact", "联系"],
     ],
@@ -75,7 +81,7 @@ const copy = {
     },
     games: {
       title: "已验证游戏",
-      desc: "75 款游戏的人工烟测与流程验证记录，具体范围见兼容性清单",
+      desc: `查看 ${games.length} 款游戏的实测平台、验证范围和资源详情。`,
       verified: "Flow 验证",
       smoke: "Smoke 验证",
       more: "查看完整兼容性清单",
@@ -110,7 +116,7 @@ const copy = {
     },
     stats: [
       [String(runtimes.length), "运行时与播放器"],
-      ["75", "已验证游戏"],
+      [String(games.length), "已验证游戏"],
       ["C++17", "引擎核心"],
       ["GPL-3.0", "开源协议"],
     ],
@@ -121,7 +127,7 @@ const copy = {
     nav: [
       ["#about", "About"],
       ["#runtime", "Runtimes"],
-      ["#games", "Games"],
+      ["/games/?lang=en", "Games"],
       ["/patch/?lang=en", "Patch"],
       ["#contact", "Contact"],
     ],
@@ -155,7 +161,7 @@ const copy = {
     },
     games: {
       title: "Verified Games",
-      desc: "Manual smoke and flow checks for 75 games; see the compatibility list for the tested scope",
+      desc: `Browse tested platforms, coverage and resource pages for ${games.length} games.`,
       verified: "Flow Verified",
       smoke: "Smoke Verified",
       more: "View the full compatibility list",
@@ -190,7 +196,7 @@ const copy = {
     },
     stats: [
       [String(runtimes.length), "Runtimes & Players"],
-      ["75", "Verified Games"],
+      [String(games.length), "Verified Games"],
       ["C++17", "Engine Core"],
       ["GPL-3.0", "License"],
     ],
@@ -303,7 +309,15 @@ export function AetherSite() {
   const [qCopied, setQCopied] = useState(false);
   const scrolled = useScrollMotion();
   const t = copy[language];
+  const featuredNames = featuredGames.map(game => game[language] || game.title);
   useRevealAll(language);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("lang") === "en") {
+      const frame = requestAnimationFrame(() => setLanguage("en"));
+      return () => cancelAnimationFrame(frame);
+    }
+  }, []);
 
   const copyQQ = async () => {
     if (!(await copyText(GROUP_NUMBER))) return;
@@ -369,7 +383,7 @@ export function AetherSite() {
   };
 
   const period = language === "zh" ? "。" : ".";
-  const activeIndex = t.nav.findIndex(([href]) => href === `#${active}`);
+  const activeIndex = t.nav.findIndex(([href]) => href === `#${active}` || (active === "games" && href.startsWith("/games/")));
 
   return (
     <div className="site">
@@ -591,27 +605,27 @@ export function AetherSite() {
           <div className="game-rails" aria-hidden="true">
             <div className="game-rail">
               <div className="game-rail-track">
-                {[...GAMES, ...GAMES].map((g, i) => <span key={i}>{g}</span>)}
+                {[...featuredNames, ...featuredNames].map((g, i) => <span key={i}>{g}</span>)}
               </div>
             </div>
             <div className="game-rail is-reverse">
               <div className="game-rail-track">
-                {[...GAMES.slice(7), ...GAMES.slice(0, 7), ...GAMES.slice(7), ...GAMES.slice(0, 7)].map((g, i) => <span key={i}>{g}</span>)}
+                {[...featuredNames.slice(7), ...featuredNames.slice(0, 7), ...featuredNames.slice(7), ...featuredNames.slice(0, 7)].map((g, i) => <span key={i}>{g}</span>)}
               </div>
             </div>
           </div>
           <div className="section-inner">
             <div className="game-grid">
-              {GAMES.slice(0, 9).map((g, index) => (
-                <div className="game-card" key={g} data-reveal style={{ "--delay": `${(index % 3) * 80}ms` } as CSSProperties} onPointerMove={spotlight}>
+              {featuredGames.slice(0, 9).map((game, index) => (
+                <div className="game-card" key={game.title} data-reveal style={{ "--delay": `${(index % 3) * 80}ms` } as CSSProperties} onPointerMove={spotlight}>
                   <span className="card-glow" aria-hidden="true" />
                   <span className="game-no" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                  <div className="game-title">{g}</div>
-                  <div className="game-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5" /></svg>{t.games.verified}</div>
+                  <div className="game-title">{featuredNames[index]}</div>
+                  <div className="game-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5" /></svg>{game.checks.flow ? t.games.verified : t.games.smoke}</div>
                 </div>
               ))}
             </div>
-            <a className="games-note" href={verifiedGames} target="_blank" rel="noreferrer" data-reveal>
+            <a className="games-note" href={sitePath(language === "zh" ? "/games/" : "/games/?lang=en")} data-reveal>
               {t.games.more}<i aria-hidden="true">↗</i>
             </a>
           </div>
