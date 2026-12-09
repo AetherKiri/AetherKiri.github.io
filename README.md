@@ -58,15 +58,27 @@ updates download metadata; it never rewrites this archive.
 
 `app/runtimes.ts` contains the bilingual runtime / player catalog and status
 labels. The homepage count and scrolling names derive from this single list.
-Its 20 entries reflect the main repository's README, including the separate
+Its entries reflect the main repository's README and native build options, including the separate
 Flash, TyranoScript and Ren’Py players and the WA2 / Minori availability notes.
 Keep experimental, newly integrated and platform-specific support qualified;
 the catalog describes main-branch progress, not a promise that every feature
 ships in the current stable download. Verify new entries against the README
 before changing the catalog.
 
-The 75-game count follows the main repository's verified-game list dated
-2026-10-30; it counts records of smoke / flow checks, not full-game guarantees.
+## Game compatibility catalog
+
+The bilingual `/games/` page groups the entries in `app/games-catalog.json` by
+the engine used by the tested edition. The homepage count and featured games
+use the same records. The catalog includes the complete [December 9 verified
+list](https://github.com/AetherKiri/Aether/blob/918120ce/doc/verified_games.md)
+and the [ten NeXAS macOS 1.2.4 checks](https://github.com/AetherKiri/Aether/pull/709).
+
+For each game, record its original title, known localized titles, the tested
+platforms for each verification level, and any edition requirement. Link to
+an HTML resource listing for the matching edition. Preserve the source page
+from the test when available. When the list covers several ports, specify which
+one to choose. Use a null resource when the verified edition has no known
+listing. Search covers titles, editions and engine names in both languages.
 
 ## Patch page
 

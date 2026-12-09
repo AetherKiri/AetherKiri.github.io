@@ -29,6 +29,7 @@ export default defineConfig({
         main: page("./github-pages/index.html"),
         qq: page("./github-pages/qq/index.html"),
         download: page("./github-pages/download/index.html"),
+        games: page("./github-pages/games/index.html"),
         patch: page("./github-pages/patch/index.html"),
         forms: page("./github-pages/forms/index.html"),
       },

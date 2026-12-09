@@ -1,0 +1,1413 @@
+{
+  "ADV Player HD": [
+    {
+      "title": "乙女の剣と秘めごとコンチェルト",
+      "zh": "少女之剑与秘密的协奏曲",
+      "en": "Otome no Ken to Himegoto Concerto",
+      "checks": {
+        "flow": [
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/75600"
+    }
+  ],
+  "AliceSoft System 1–3": [
+    {
+      "title": "ランス４．１　～お薬工場を救え！～",
+      "zh": "兰斯4.1～拯救制药厂！～",
+      "en": "Rance 4.1 ~Okusuri Koujou o Sukue!~",
+      "edition": {
+        "zh": "中文 DAT 版",
+        "en": "Chinese DAT edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85471"
+    },
+    {
+      "title": "ランス４．２　～エンジェル組～",
+      "zh": "兰斯4.2～天使组～",
+      "en": "Rance 4.2 ~Angelgumi~",
+      "edition": {
+        "zh": "中文 DAT 版",
+        "en": "Chinese DAT edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85473"
+    }
+  ],
+  "AliceSoft System 3.5 / 3.9": [
+    {
+      "title": "ランス IV　－教団の遺産－",
+      "zh": "兰斯4 教团遗产",
+      "en": "Rance IV - Kyoudan no Isan -",
+      "edition": {
+        "zh": "中文 ALD 版",
+        "en": "Chinese ALD edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85469"
+    },
+    {
+      "title": "ランス５Ｄ －ひとりぼっちの女の子－",
+      "zh": "兰斯5D 孤单的女孩",
+      "en": "Rance 5D - Hitoribocchi no Onna no Ko -",
+      "edition": {
+        "zh": "中文 ALD 版",
+        "en": "Chinese ALD edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85475"
+    }
+  ],
+  "AliceSoft System 4": [
+    {
+      "title": "ランス・クエスト マグナム",
+      "zh": "兰斯8 Magnum",
+      "en": "Rance Quest Magnum",
+      "edition": {
+        "zh": "Magnum 中文版",
+        "en": "Magnum, Chinese edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://shionlib.com/zh/game/3810"
+    },
+    {
+      "title": "ランスIX－ヘルマン革命－",
+      "zh": "兰斯9 赫尔曼革命",
+      "en": "Rance IX - Helman Kakumei -",
+      "edition": {
+        "zh": "中文版",
+        "en": "Chinese edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85483"
+    },
+    {
+      "title": "ランス01 光をもとめて",
+      "zh": "兰斯01 寻找小光",
+      "en": "Rance 01 - Hikari o Motomete -",
+      "edition": {
+        "zh": "中文版",
+        "en": "Chinese edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/67428"
+    },
+    {
+      "title": "ランス02 反逆の少女たち",
+      "zh": "兰斯02 反叛的少女们",
+      "en": "Rance 02",
+      "edition": {
+        "zh": "中文版",
+        "en": "Chinese edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85465"
+    },
+    {
+      "title": "戦国ランス",
+      "zh": "战国兰斯",
+      "en": "Sengoku Rance",
+      "edition": {
+        "zh": "v1.01 中文版",
+        "en": "v1.01, Chinese edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/66963"
+    }
+  ],
+  "Artemis Engine": [
+    {
+      "title": "Magical Charming!",
+      "zh": "魔卡魅恋！Magical Charming!",
+      "edition": {
+        "zh": "iOS 移植版游戏数据（已下架）",
+        "en": "Game data from the delisted iOS port"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": null
+    },
+    {
+      "title": "フユキス",
+      "zh": "冬之吻",
+      "en": "Fuyu Kiss",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/74044"
+    },
+    {
+      "title": "アイカギ2",
+      "zh": "爱之钥2",
+      "en": "Aikagi 2",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85047"
+    },
+    {
+      "title": "アイカギ3",
+      "zh": "爱之钥3",
+      "en": "Aikagi 3",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85049"
+    },
+    {
+      "title": "アマカノ3",
+      "zh": "甜蜜女友 3",
+      "en": "Amakano 3",
+      "checks": {
+        "flow": [
+          "macOS"
+        ],
+        "smoke": [
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85404"
+    },
+    {
+      "title": "NUKITASHI",
+      "zh": "拔作岛",
+      "edition": {
+        "zh": "Artemis / PFS 版",
+        "en": "Artemis / PFS edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/46735",
+      "aliases": [
+        "拔作岛1"
+      ]
+    },
+    {
+      "title": "NUKITASHI2",
+      "zh": "拔作岛 2",
+      "en": "NUKITASHI 2",
+      "edition": {
+        "zh": "Artemis / PFS 版",
+        "en": "Artemis / PFS edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/46737"
+    }
+  ],
+  "CatSystem2": [
+    {
+      "title": "戦国†恋姫X",
+      "zh": "战国恋姬X",
+      "en": "Sengoku Koihime X",
+      "edition": {
+        "zh": "X 版（合集 4.2）",
+        "en": "X edition (collection entry 4.2)"
+      },
+      "checks": {
+        "flow": [
+          "macOS",
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/5172"
+    },
+    {
+      "title": "アマカノ2",
+      "zh": "甜蜜女友2",
+      "en": "Amakano 2",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84872"
+    },
+    {
+      "title": "アマカノ2+",
+      "zh": "甜蜜女友２＋",
+      "en": "Amakano 2+",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84874"
+    },
+    {
+      "title": "ニュートンと林檎の樹",
+      "zh": "牛顿与苹果树",
+      "en": "Newton to Ringo no Ki",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/78374"
+    }
+  ],
+  "ExHIBIT": [
+    {
+      "title": "箱庭ロジック",
+      "zh": "箱庭逻辑",
+      "en": "Hakoniwa Logic",
+      "edition": {
+        "zh": "Steam 官方中文版",
+        "en": "Chinese Steam edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://store.steampowered.com/app/943980/",
+      "aliases": [
+        "The logic of the miniature garden"
+      ]
+    },
+    {
+      "title": "夕凪荘のS級の彼女たち",
+      "en": "Yuunagi-sou no S-kyuu no Kanojo-tachi",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/83460"
+    },
+    {
+      "title": "星空TeaPartyえくすとら",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/80014"
+    },
+    {
+      "title": "ストレイ・シープと死者の声 Vol.1",
+      "zh": "迷途之羊与死者之声 Vol.1",
+      "en": "Stray Sheep Vol. 1",
+      "edition": {
+        "zh": "合集中的 Vol.1",
+        "en": "Vol. 1 in the collection"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/76396"
+    },
+    {
+      "title": "妹ぱらだいす！３～お兄ちゃんと5人の妹のすご～く！エッチしまくりな毎日～",
+      "zh": "极乐妹土！3",
+      "en": "Imouto Paradise! 3",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/86344"
+    }
+  ],
+  "KaGuYa": [
+    {
+      "title": "ままごと ～ママとないしょのエッチしましょ～",
+      "zh": "和妈妈来一场秘而不宣的性爱吧",
+      "en": "Mamagoto ~Mama to Naisho no Ecchi Shimasho~",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/83316"
+    },
+    {
+      "title": "しゃぶらレンタル",
+      "en": "Shabura ♥ Rental ~Ecchi na Onee-san to no Eroero Rental Obenkyou~",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/79611"
+    },
+    {
+      "title": "ママトモ",
+      "en": "Mamatomo",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85257"
+    },
+    {
+      "title": "ミート・イート・ガール",
+      "en": "Meat Eat Girl",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/80967"
+    }
+  ],
+  "KiriKiri / KiriKiri2": [
+    {
+      "title": "ROLEPLAYER：小粥姉妹の粘膜ポトレ ぐりぐちゃLIVE！",
+      "zh": "ROLEPLAYER：小粥姐妹的黏膜游戏！",
+      "en": "Role player: Okayu Shimai no Nenmaku Portrait - Gurigucha LIVE!",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/86394"
+    },
+    {
+      "title": "リップリップルズ",
+      "zh": "唇心絮语",
+      "en": "Lip lipples",
+      "checks": {
+        "smoke": [
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85248"
+    },
+    {
+      "title": "恋がさくころ桜どき",
+      "zh": "恋花绽放樱飞时",
+      "en": "Koi ga Saku Koro Sakura Doki",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS",
+          "Linux"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/71014"
+    },
+    {
+      "title": "ましろ色シンフォニー",
+      "zh": "纯白交响曲",
+      "en": "Mashiro-iro Symphony",
+      "checks": {
+        "smoke": [
+          "Linux"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/18031"
+    },
+    {
+      "title": "ましろ色シンフォニー -Love is pure white- Remake for FHD",
+      "zh": "纯白交响曲 Remake for FHD",
+      "en": "Mashiroiro Symphony HD",
+      "edition": {
+        "zh": "FHD 重制版",
+        "en": "Remake for FHD"
+      },
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84902"
+    },
+    {
+      "title": "Clover Day's",
+      "zh": "幸运草的约定",
+      "checks": {
+        "smoke": [
+          "Linux"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/80187",
+      "aliases": [
+        "四叶草的约定"
+      ]
+    },
+    {
+      "title": "金色ラブリッチェ -Golden Time-",
+      "zh": "金辉恋曲四重奏 -Golden Time-",
+      "en": "Kin'iro Loveriche -Golden Time-",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS",
+          "Linux"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84857"
+    },
+    {
+      "title": "もっと！孕ませ！炎のおっぱい異世界 おっぱいバニー学園！",
+      "zh": "吹弹！丰盈！波涛汹涌！异世界兔女郎学园！",
+      "en": "Motto! Haramase! Honoo no Oppai Isekai Oppai Bunny Gakuen!",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS",
+          "Android",
+          "Web"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85194"
+    },
+    {
+      "title": "【KR】异世界魔法学园",
+      "zh": "吹弹！丰盈！波涛汹涌！异世界魔法学园！",
+      "en": "Motto! Haramase! Honoo no Oppai Isekai Ero Mahou Gakuen!",
+      "edition": {
+        "zh": "KR 中文移植版",
+        "en": "Chinese KR port"
+      },
+      "checks": {
+        "flow": [
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85170"
+    },
+    {
+      "title": "もっと！孕ませ！炎のおっぱい異世界 おっぱいスパイ学園！",
+      "zh": "吹弹！丰盈！波涛汹涌！异世界胸部间谍学院！",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/81136"
+    },
+    {
+      "title": "喫茶ステラと死神の蝶",
+      "zh": "星光咖啡馆与死神之蝶",
+      "en": "Café Stella and the Reapers' Butterflies",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS",
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84758"
+    },
+    {
+      "title": "RIDDLE JOKER",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS",
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84759"
+    },
+    {
+      "title": "9-nine-ここのつここのかここのいろ",
+      "zh": "9-nine-九次九日九重色",
+      "en": "9-nine- Kokonotsu Kokonoka Kokonoiro",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS",
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84803"
+    },
+    {
+      "title": "9-nine-そらいろそらうたそらのおと",
+      "zh": "9-nine-天色天歌天籁音",
+      "en": "9-nine- Sorairo Sorauta Soranooto",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS",
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84805"
+    },
+    {
+      "title": "PARQUET",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/70752"
+    },
+    {
+      "title": "9-nine- 新章",
+      "zh": "9-nine-新章",
+      "en": "9-nine- Shinshou",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84811"
+    },
+    {
+      "title": "as:9-nine- ARTEISIA",
+      "zh": "9-nine- 阿尔特西亚",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85439"
+    },
+    {
+      "title": "乱れ雪月華 ～儚く散る細雪～",
+      "zh": "乱雪月华～虚幻飘散的细雪～",
+      "en": "Midare Setsugetsuka ~Hakanaku Chiru Sasameyuki~",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84648"
+    },
+    {
+      "title": "乱れ雪月華 ～月夜の淫舞、狂気の契り～",
+      "zh": "乱雪月华～月夜之淫舞、疯狂之因缘～",
+      "en": "Midare Setsugetsuka ~Tsukiyo no Inbu, Kyouki no Chigiri~",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84650"
+    },
+    {
+      "title": "オトメ*ドメイン",
+      "zh": "少女＊领域",
+      "en": "Otome * Domain",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS",
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85270"
+    },
+    {
+      "title": "もっと！孕ませ！炎のおっぱい異世界おっぱいメイド学園！",
+      "zh": "吹弹！丰盈！波涛汹涌！异世界欧派女仆学园！",
+      "en": "Motto! Haramase! Honoo no Oppai Isekai Oppai Maid Gakuen!",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS",
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85188"
+    },
+    {
+      "title": "もっと！孕ませ！炎のおっぱい異世界超エロサキュバス学園！",
+      "zh": "吹弹！丰盈！波涛汹涌！异世界魅魔学园！",
+      "en": "Motto! Haramase! Honoo no Oppai Isekai Chou Ero ♥ Succubus Gakuen!",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS",
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85174"
+    },
+    {
+      "title": "天神乱漫 -LUCKY or UNLUCKY!?-",
+      "zh": "天神乱漫",
+      "en": "Tenshin Ranman Lucky or Unlucky!?",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85138"
+    },
+    {
+      "title": "のーぶる☆わーくす",
+      "zh": "Noble Works",
+      "en": "Noble ☆ Works",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84076",
+      "aliases": [
+        "高贵的工作",
+        "贵族的工作"
+      ]
+    },
+    {
+      "title": "サノバウィッチ",
+      "zh": "魔女的夜宴",
+      "en": "Sabbat of the Witch",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/70750",
+      "aliases": [
+        "Sanoba Witch",
+        "魔宴"
+      ]
+    },
+    {
+      "title": "千恋＊万花",
+      "en": "Senren Banka",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84757"
+    },
+    {
+      "title": "天使☆騒々 RE-BOOT!",
+      "zh": "天使纷扰 RE-BOOT!",
+      "en": "Tenshi☆Souzou RE-BOOT!",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/72260",
+      "aliases": [
+        "天使☆嚣嚣 RE-BOOT!"
+      ]
+    },
+    {
+      "title": "ライムライト・レモネードジャム",
+      "zh": "逐光柠檬协奏曲",
+      "en": "LimeLight Lemonade Jam",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS",
+          "Windows"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84910",
+      "aliases": [
+        "聚光灯下的青柠恋曲",
+        "橘光柠水随想曲"
+      ]
+    },
+    {
+      "title": "ワガママハイスペック",
+      "zh": "任性HighSpec",
+      "en": "Wagamama High Spec",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84654"
+    },
+    {
+      "title": "ワガママハイスペック OC",
+      "zh": "任性HighSpec OC",
+      "en": "Wagamama High Spec OC",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84656"
+    },
+    {
+      "title": "淫母マンション～ママは、性処理肉便器～",
+      "zh": "淫母公寓！",
+      "en": "Inbo Mansion ~Mama wa, Seishori Niku Benki~",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/11131"
+    },
+    {
+      "title": "天色＊アイルノーツ",
+      "zh": "天色幻想岛",
+      "en": "Amairo * Islenauts",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/70875"
+    },
+    {
+      "title": "LOVE³ -ラヴキューブ-",
+      "zh": "爱立方",
+      "en": "LOVE³",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/82544"
+    },
+    {
+      "title": "GINKA",
+      "checks": {
+        "smoke": [
+          "Windows"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/70884"
+    },
+    {
+      "title": "恋爱、初邂逅",
+      "en": "Ren'ai, Hajimemashite",
+      "checks": {
+        "smoke": [
+          "Linux"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84884"
+    },
+    {
+      "title": "NEKOPARA Vol. 1",
+      "zh": "猫娘乐园 Vol.1",
+      "en": "Neko Para Vol.1 Soleil Kaiten Shimashita!",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84929",
+      "aliases": [
+        "巧克力与香子兰 Vol.1"
+      ]
+    },
+    {
+      "title": "ネコぱら After ラ・ヴレ・ファミーユ",
+      "zh": "猫娘乐园 After",
+      "en": "Neko Para After: La Vraie Famille",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/79976",
+      "aliases": [
+        "NEKOPARA After"
+      ]
+    },
+    {
+      "title": "ネコぱらExtra 仔ネコの日の約束",
+      "zh": "猫娘乐园Extra 小猫之日的约定",
+      "en": "Neko Para Extra: Koneko no Hi no Yakusoku",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84938"
+    },
+    {
+      "title": "ネコぱら vol.0 水無月ネコたちの日常！",
+      "zh": "巧克力与香子兰 Vol.0",
+      "en": "Neko Para Vol.0 Minazuki Neko-tachi no Nichijou!",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84927",
+      "aliases": [
+        "猫娘乐园 Vol.0",
+        "NEKOPARA Vol.0"
+      ]
+    },
+    {
+      "title": "まいてつ -Pure Station-",
+      "zh": "爱上火车 -pure station-",
+      "en": "Maitetsu -pure station-",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84524"
+    },
+    {
+      "title": "まいてつ Last Run!!",
+      "zh": "爱上火车-Last Run!!-",
+      "en": "Maitetsu - Last Run!!",
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84890"
+    },
+    {
+      "title": "D.C.5 ～ダ・カーポ5～",
+      "zh": "初音岛5",
+      "en": "D.C.5 ~Da Capo 5~",
+      "edition": {
+        "zh": "KiriKiri 版",
+        "en": "KiriKiri edition"
+      },
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/28174"
+    },
+    {
+      "title": "恋騎士 Purely☆Kiss",
+      "zh": "恋骑士 Purely☆Kiss",
+      "en": "Koikishi Purely ☆ Kiss",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/81569"
+    },
+    {
+      "title": "銃騎士Cutie☆Bullet",
+      "zh": "铳骑士Cutie☆Bullet",
+      "en": "Juukishi Cutie ☆ Bullet",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/73414"
+    },
+    {
+      "title": "聖騎士Melty☆Lovers",
+      "zh": "圣骑士Melty☆Lovers",
+      "en": "Seikishi Melty ☆ Lovers",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/71097"
+    },
+    {
+      "title": "将軍様はお年頃",
+      "zh": "将军大人芳华正茂",
+      "en": "Shogun-sama wa Otoshigoro",
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85560"
+    },
+    {
+      "title": "真愛の百合は赤く染まる",
+      "zh": "真爱的百合被染成红色",
+      "en": "Manakashi no Yuri wa Akaku Somaru",
+      "checks": {
+        "flow": [
+          "iOS / iPadOS",
+          "Linux"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85148"
+    },
+    {
+      "title": "死に逝く君、館に芽吹く憎悪",
+      "zh": "逝去的你、于馆中萌生的憎恶",
+      "en": "Shiniyuku Kimi, Yakata ni Mebuku Zouo",
+      "checks": {
+        "flow": [
+          "iOS / iPadOS",
+          "Linux"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/82764"
+    },
+    {
+      "title": "枯れない世界と終わる花",
+      "zh": "永不枯萎的世界与终结之花",
+      "en": "Karenai Sekai to Owaru Hana",
+      "checks": {
+        "flow": [
+          "iOS / iPadOS",
+          "Linux"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/83171"
+    },
+    {
+      "title": "エッチで一途なド田舎兄さまと、古式ゆかしい病弱妹",
+      "zh": "痴情哥哥与病弱妹妹的乡间生活",
+      "en": "Ecchi de Ichizu na Doinaka Nii-sama to, Koshikiyukashii Byoujaku Imouto",
+      "checks": {
+        "flow": [
+          "iOS / iPadOS",
+          "Linux"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84888"
+    }
+  ],
+  "Majiro": [
+    {
+      "title": "レミニセンス Re:Collect",
+      "zh": "回忆录 Re：Collect",
+      "en": "Reminiscence Re:Collect",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85922"
+    },
+    {
+      "title": "残念な俺達の青春事情。",
+      "zh": "我们的残念青春",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/75906"
+    },
+    {
+      "title": "オトミミ∞インフィニティー",
+      "en": "Otomimi ∞ Infinity",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/27307"
+    },
+    {
+      "title": "STARLESS",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/79460"
+    },
+    {
+      "title": "レミニセンス",
+      "zh": "回忆录",
+      "en": "Reminiscence",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/85920"
+    }
+  ],
+  "N2System": [
+    {
+      "title": "装甲悪鬼村正",
+      "zh": "装甲恶鬼村正",
+      "en": "Full Metal Daemon Muramasa",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84987",
+      "aliases": [
+        "Soukou Akki Muramasa"
+      ]
+    }
+  ],
+  "NeXAS": [
+    {
+      "title": "この青空に約束を―",
+      "zh": "青空下的约定",
+      "en": "Kono Aozora ni Yakusoku o",
+      "edition": {
+        "zh": "原版 PC · 简体中文",
+        "en": "Original PC edition · Simplified Chinese"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/2889"
+    },
+    {
+      "title": "ホチキス",
+      "zh": "订书机之吻",
+      "en": "Hotchkiss",
+      "edition": {
+        "zh": "简体中文 PC 版",
+        "en": "Simplified Chinese PC edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.touchgal.ink/e0e119e0/resource/10671"
+    },
+    {
+      "title": "キスベル",
+      "zh": "亲吻铃音",
+      "en": "Kiss Bell",
+      "edition": {
+        "zh": "简体中文 PC 版",
+        "en": "Simplified Chinese PC edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.touchgal.ink/cda2bab7/resource/10147"
+    },
+    {
+      "title": "キスアト",
+      "zh": "吻痕",
+      "en": "Kiss Ato",
+      "edition": {
+        "zh": "简体中文 PC 版",
+        "en": "Simplified Chinese PC edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.touchgal.ink/e6e77481/resource/9312"
+    },
+    {
+      "title": "ハルキス",
+      "zh": "春吻",
+      "en": "Haru Kiss",
+      "edition": {
+        "zh": "简体中文 PC 版",
+        "en": "Simplified Chinese PC edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.touchgal.ink/dfbba1b4/resource/2225"
+    },
+    {
+      "title": "リプキス",
+      "zh": "回吻",
+      "en": "Rep Kiss",
+      "edition": {
+        "zh": "简体中文 PC 版",
+        "en": "Simplified Chinese PC edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.touchgal.ink/1b51fea6/resource/2294"
+    },
+    {
+      "title": "フルキス",
+      "zh": "完整之吻",
+      "en": "Full Kiss",
+      "edition": {
+        "zh": "简体中文 PC 版",
+        "en": "Simplified Chinese PC edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.touchgal.ink/279e2f4a/resource/2181"
+    },
+    {
+      "title": "アイキス",
+      "zh": "爱之吻",
+      "en": "Ai Kiss",
+      "edition": {
+        "zh": "简体中文 PC 版",
+        "en": "Simplified Chinese PC edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.touchgal.ink/3356b137/resource/85928"
+    },
+    {
+      "title": "アイキス2",
+      "zh": "爱之吻2",
+      "en": "Ai Kiss 2",
+      "edition": {
+        "zh": "简体中文 PC 版",
+        "en": "Simplified Chinese PC edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.touchgal.ink/a25b4db3/resource/1829"
+    },
+    {
+      "title": "アイキス3 sexy",
+      "zh": "爱之吻3",
+      "en": "Ai Kiss 3",
+      "edition": {
+        "zh": "简体中文 PC 版",
+        "en": "Simplified Chinese PC edition"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.touchgal.ink/4d060923/resource/2141"
+    }
+  ],
+  "ONScripterYuri": [
+    {
+      "title": "大図書館の羊飼い",
+      "zh": "大图书馆的牧羊人",
+      "en": "Daitoshokan no Hitsujikai",
+      "edition": {
+        "zh": "ONS 移植版",
+        "en": "ONS port"
+      },
+      "checks": {
+        "flow": [
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/79850"
+    },
+    {
+      "title": "穢翼のユースティア",
+      "zh": "秽翼的尤斯蒂娅",
+      "en": "Aiyoku no Eustia",
+      "edition": {
+        "zh": "ONS 移植版",
+        "en": "ONS port"
+      },
+      "checks": {
+        "flow": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/71018"
+    },
+    {
+      "title": "美少女万華鏡 -呪われし伝説の少女-",
+      "zh": "美少女万华镜 -被诅咒之传说少女-",
+      "en": "Bishoujo Mangekyou -Norowareshi Densetsu no Shoujo-",
+      "edition": {
+        "zh": "ONS 移植版",
+        "en": "ONS port"
+      },
+      "checks": {
+        "smoke": [
+          "macOS",
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84940"
+    }
+  ],
+  "Ren’Py 8": [
+    {
+      "title": "向日葵の教会と長い夏休み",
+      "zh": "向日葵的教会与长长的暑假",
+      "en": "Himawari no Kyoukai to Nagai Natsuyasumi",
+      "edition": {
+        "zh": "Ren’Py 中文移植版",
+        "en": "Chinese Ren’Py port"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://shionlib.com/zh/resource/8775",
+      "aliases": [
+        "向日葵的教会与长夏假期",
+        "向日葵的教会与漫长的暑假"
+      ]
+    }
+  ],
+  "SoftPal": [
+    {
+      "title": "ディメンション凸ラバース！！",
+      "zh": "次元凸破恋战姬!!",
+      "en": "Dimension Totsu Lovers!!",
+      "edition": {
+        "zh": "PC 版 · iPad 构建 4714 实测",
+        "en": "PC edition · tested on iPad build 4714"
+      },
+      "checks": {
+        "flow": [
+          "iOS / iPadOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/84920",
+      "aliases": [
+        "越界恋人!!"
+      ]
+    }
+  ],
+  "SystemNNN": [
+    {
+      "title": "獄淫の尖塔",
+      "zh": "狱淫的尖塔",
+      "en": "Gokuin no Sentou",
+      "checks": {
+        "flow": [
+          "macOS",
+          "Android"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/32225"
+    },
+    {
+      "title": "鏖殺ノ乙女",
+      "zh": "鏖杀少女",
+      "en": "Minagoroshi no Otome.",
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/72671"
+    },
+    {
+      "title": "魔法少女消耗戦線 DeadΩAegis",
+      "zh": "魔法少女消耗战线 死终Ω神盾",
+      "en": "Dead End Aegis",
+      "edition": {
+        "zh": "简体 / 繁体中文版",
+        "en": "Simplified / Traditional Chinese"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/79234"
+    }
+  ],
+  "TyranoScript": [
+    {
+      "title": "望却のエディシウス",
+      "en": "Boukyaku no Edicius",
+      "edition": {
+        "zh": "TyranoScript · app.asar",
+        "en": "TyranoScript · app.asar"
+      },
+      "checks": {
+        "flow": [
+          "macOS"
+        ]
+      },
+      "resource": "https://www.kungal.com/galgame/resource/80638"
+    }
+  ]
+}
